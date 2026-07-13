@@ -1,0 +1,49 @@
+<?php
+// App/View/clienteView.php
+
+require_once __DIR__ . '/../../vendor/autoload.php';
+use Smarty\Smarty;
+
+class clienteView {
+
+    private $smarty;
+
+    function __construct() {
+        $this->smarty = new Smarty();
+    }
+
+    function showCatalogo($profesionales, $rubros, $rubroActivo) {
+        $this->smarty->assign('profesionales', $profesionales);
+        $this->smarty->assign('rubros',        $rubros);
+        $this->smarty->assign('rubro_activo',  $rubroActivo);
+        $this->smarty->display('./Templates/Cliente/catalogo.tpl');
+    }
+
+    function showProfesional($profesional, $resenas, $yaReseno) {
+        $this->smarty->assign('profesional', $profesional);
+        $this->smarty->assign('resenas',     $resenas);
+        $this->smarty->assign('ya_reseno',   $yaReseno);
+        $this->smarty->display('./Templates/Cliente/perfilProfesional.tpl');
+    }
+
+    function showMiPerfil($usuario, $error = '', $exito = '') {
+        $this->smarty->assign('usuario', $usuario);
+        $this->smarty->assign('error',   $error);
+        $this->smarty->assign('exito',   $exito);
+        $this->smarty->display('./Templates/Cliente/miPerfil.tpl');
+    }
+
+    function redirectCatalogo() {
+        header("Location: " . BASE_URL . 'catalogo');
+        exit();
+    }
+
+    function redirectProfesional($id, $msg = '') {
+        $url = BASE_URL . 'verProfesional/' . $id;
+        if ($msg) {
+            $url .= '?msg=' . urlencode($msg);
+        }
+        header("Location: " . $url);
+        exit();
+    }
+}

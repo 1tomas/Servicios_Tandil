@@ -1,0 +1,266 @@
+/* =====================================================================
+   AppServicios — animations.css
+   Animaciones de carga, transición entre pantallas y micro-interacciones.
+   Pensado para complementar style.css sin modificar el HTML existente.
+   ===================================================================== */
+
+/* -------------------- 0. TRANSICIÓN ENTRE PÁGINAS (nativa) --------------------
+   En navegadores compatibles (Chrome/Edge 111+) esto anima el cambio entre
+   documentos completos (navegación MPA clásica) con un cross-fade suave,
+   sin JS ni librerías. En navegadores que no lo soportan, simplemente se
+   ignora y la navegación es la normal. */
+@view-transition {
+  navigation: auto;
+}
+
+/* -------------------- 1. RESPETO A prefers-reduced-motion -------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -------------------- 2. FADE-IN DE PÁGINA -------------------- */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* -------------------- 3. ENTRADA ESCALONADA (cards / filas) --------------------
+   Cada elemento recibe su índice en --i (vía animations.js). Si no hay JS,
+   animation-delay queda en 0 y igual entran con fade suave. */
+@keyframes itemFadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card,
+.table tbody tr {
+  animation: itemFadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Evita re-disparar la animación de fila en cada hover */
+.table tbody tr {
+  animation-fill-mode: both;
+}
+
+/* -------------------- 4. NAVBAR -------------------- */
+.navbar-dark .navbar-nav .nav-link {
+  position: relative;
+}
+
+.navbar-dark .navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover::after,
+.navbar-dark .navbar-nav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-collapse.collapsing {
+  transition: height 0.3s ease;
+}
+
+/* -------------------- 5. BOTONES: RIPPLE + HOVER -------------------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  transform: scale(0);
+  animation: rippleEffect 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Estado de espera del botón (durante submit) */
+.btn.is-loading {
+  color: transparent !important;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.btn.is-loading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.btn-outline-primary.is-loading::before,
+.btn-outline-secondary.is-loading::before,
+.btn-outline-success.is-loading::before,
+.btn-outline-danger.is-loading::before,
+.btn-outline-info.is-loading::before,
+.btn-outline-light.is-loading::before,
+.btn-light.is-loading::before {
+  border: 2px solid rgba(28, 27, 25, 0.25);
+  border-top-color: var(--color-negro, #1C1B19);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* -------------------- 6. BARRA DE PROGRESO SUPERIOR (navegación) -------------------- */
+#page-loader-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--color-negro, #1C1B19);
+  z-index: 2000;
+  transition: width 0.3s ease, opacity 0.25s ease;
+  opacity: 0;
+}
+
+#page-loader-bar.is-active {
+  opacity: 1;
+}
+
+/* -------------------- 7. SPINNER GENÉRICO (para overlays propios) -------------------- */
+.loader-spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--borde-suave, #E3E0D8);
+  border-top-color: var(--color-negro, #1C1B19);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(244, 242, 237, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1900;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.loading-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* -------------------- 8. SKELETON (placeholders de carga) -------------------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-crema, #EAE7E0);
+  border-radius: var(--radio-sm, 3px);
+  color: transparent !important;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmer 1.3s infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* -------------------- 9. ALERTAS: ENTRADA -------------------- */
+@keyframes alertSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.alert {
+  animation: alertSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* -------------------- 10. BADGES: PULSO SUTIL EN PENDIENTES -------------------- */
+@keyframes softPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 134, 46, 0.35); }
+  50%      { box-shadow: 0 0 0 4px rgba(184, 134, 46, 0); }
+}
+
+.badge.bg-warning {
+  animation: softPulse 2.2s ease-in-out infinite;
+}
+
+/* -------------------- 11. CARDS Y CATÁLOGO: HOVER -------------------- */
+.card,
+.card-catalogo {
+  transition: box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------- 12. MODALES: TRANSICIÓN SUAVE -------------------- */
+.modal.fade .modal-dialog {
+  transform: scale(0.92) translateY(10px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  opacity: 0;
+}
+
+.modal.show .modal-dialog {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* -------------------- 13. INPUTS: FOCO ANIMADO -------------------- */
+.form-control,
+.form-select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* -------------------- 14. ENLACES DE TEXTO -------------------- */
+a {
+  transition: opacity 0.15s ease, color 0.15s ease;
+}

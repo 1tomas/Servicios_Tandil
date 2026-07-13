@@ -1,0 +1,102 @@
+<?php
+/* Smarty version 5.8.0, created on 2026-07-11 17:42:00
+  from 'file:./Templates/Cliente/miPerfil.tpl' */
+
+/* @var \Smarty\Template $_smarty_tpl */
+if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
+  'version' => '5.8.0',
+  'unifunc' => 'content_6a526448491e12_71261381',
+  'has_nocache_code' => false,
+  'file_dependency' => 
+  array (
+    '133133a646a64704c164b19b9990641d4acc519e' => 
+    array (
+      0 => './Templates/Cliente/miPerfil.tpl',
+      1 => 1783725320,
+      2 => 'file',
+    ),
+  ),
+  'includes' => 
+  array (
+    'file:Templates/Shared/header.tpl' => 1,
+    'file:Templates/Shared/navbar.tpl' => 1,
+    'file:Templates/Shared/footer.tpl' => 1,
+  ),
+))) {
+function content_6a526448491e12_71261381 (\Smarty\Template $_smarty_tpl) {
+$_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Cliente';
+$_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
+$_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
+?>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h3 class="mb-4">Mi perfil</h3>
+
+            <?php if ($_smarty_tpl->getValue('exito')) {?>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <?php echo $_smarty_tpl->getValue('exito');?>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <?php }?>
+            <?php if ($_smarty_tpl->getValue('error')) {?>
+                <div class="alert alert-danger"><?php echo $_smarty_tpl->getValue('error');?>
+</div>
+            <?php }?>
+
+            <div class="card p-4">
+                <form action="guardarMiPerfil" method="POST">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" name="nombre"
+                                   value="<?php echo $_smarty_tpl->getValue('usuario')->nombre;?>
+" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Apellido</label>
+                            <input type="text" class="form-control" name="apellido"
+                                   value="<?php echo $_smarty_tpl->getValue('usuario')->apellido;?>
+" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" class="form-control" name="telefono"
+                               value="<?php echo $_smarty_tpl->getValue('usuario')->telefono;?>
+" placeholder="Opcional">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" value="<?php echo $_smarty_tpl->getValue('usuario')->email;?>
+" disabled>
+                        <div class="form-text">El email no se puede modificar desde aquí.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">DNI</label>
+                        <input type="text" class="form-control" value="<?php echo $_smarty_tpl->getValue('usuario')->dni;?>
+" disabled>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Guardar cambios</button>
+                </form>
+            </div>
+
+            <?php if ($_smarty_tpl->getValue('usuario')->rol == 'prestador') {?>
+                <div class="text-center mt-3">
+                    <a href="profesional/panel" class="btn btn-link">Ir a mi panel profesional →</a>
+                </div>
+            <?php }?>
+        </div>
+    </div>
+</div>
+
+<?php $_smarty_tpl->renderSubTemplate("file:Templates/Shared/footer.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
+}
+}

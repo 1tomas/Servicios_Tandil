@@ -1,0 +1,544 @@
+/* =====================================================================
+   AppServicios — style.css
+   Rediseño visual sobre Bootstrap 5.2.2
+   Identidad basada en Atempo (paleta cálida negro/crema, tipografía Chivo)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;600;700;900&display=swap');
+
+/* -------------------- 1. VARIABLES (DESIGN TOKENS) -------------------- */
+:root {
+  /* Paleta base (identidad de marca) */
+  --color-negro:        #1C1B19;
+  --color-texto:         #3A372F;
+  --color-eyebrow:       #6E6960;
+  --color-blanco:        #FFFFFF;
+
+  --bg-crema:    #EAE7E0;
+  --bg-offwhite: #F4F2ED;
+  --bg-body:     #F4F2ED;
+
+  --borde-suave: #E3E0D8;
+
+  /* Estados funcionales (versión cálida/mate de los semáforos habituales) */
+  --color-success:      #5C6B44;
+  --color-success-bg:   #EBEEE3;
+  --color-warning:      #B8862E;
+  --color-warning-bg:   #F7EDDA;
+  --color-danger:       #A6432E;
+  --color-danger-bg:    #F5E6E1;
+  --color-info:         #46626C;
+  --color-info-bg:      #E7EEEF;
+  --color-secondary:    #6E6960;
+  --color-secondary-bg: #E9E6DF;
+
+  /* Tipografía */
+  --font-principal: 'Chivo', sans-serif;
+
+  /* Radios y sombras */
+  --radio-sm: 3px;
+  --radio-md: 6px;
+  --sombra-card: 0 1px 3px rgba(28, 27, 25, 0.08);
+  --sombra-hover: 0 6px 18px rgba(28, 27, 25, 0.10);
+}
+
+/* -------------------- 2. BASE -------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-principal);
+  color: var(--color-texto);
+  background-color: var(--bg-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-principal);
+  font-weight: 900;
+  color: var(--color-negro);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--color-negro);
+}
+
+a:hover {
+  color: var(--color-negro);
+  opacity: 0.7;
+}
+
+hr {
+  border-color: var(--borde-suave);
+  opacity: 1;
+}
+
+small, .small {
+  color: var(--color-eyebrow);
+}
+
+.text-muted {
+  color: var(--color-eyebrow) !important;
+}
+
+/* Código / DNI */
+code {
+  font-family: 'Courier New', monospace;
+  background: var(--bg-crema);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-sm);
+  padding: 2px 7px;
+  font-size: 12px;
+  color: var(--color-texto);
+}
+
+/* Imagen DNI / miniaturas */
+.img-fluid {
+  max-height: 260px;
+  object-fit: cover;
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-sm);
+}
+
+/* -------------------- 3. NAVBAR -------------------- */
+.navbar {
+  background-color: var(--color-negro) !important;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.navbar-brand {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: var(--color-blanco) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  font-size: 14.5px;
+  padding-left: 14px;
+  padding-right: 14px;
+  transition: color 0.15s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--color-blanco);
+}
+
+.navbar .badge.bg-secondary {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: var(--color-blanco) !important;
+  font-weight: 500;
+}
+
+.navbar .badge.bg-warning {
+  background-color: var(--color-warning) !important;
+  color: var(--color-blanco) !important;
+}
+
+/* -------------------- 4. BOTONES -------------------- */
+.btn {
+  font-family: var(--font-principal);
+  font-weight: 600;
+  font-size: 14.5px;
+  border-radius: var(--radio-sm);
+  padding: 9px 20px;
+  transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.btn-primary {
+  background-color: var(--color-negro);
+  border-color: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #35332D;
+  border-color: #35332D;
+  color: var(--color-blanco);
+}
+
+.btn-secondary {
+  background-color: var(--color-eyebrow);
+  border-color: var(--color-eyebrow);
+  color: var(--color-blanco);
+}
+
+.btn-secondary:hover {
+  background-color: #5A564D;
+  border-color: #5A564D;
+}
+
+.btn-success {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-blanco);
+}
+
+.btn-success:hover {
+  background-color: #4A5738;
+  border-color: #4A5738;
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-blanco);
+}
+
+.btn-danger:hover {
+  background-color: #8C3625;
+  border-color: #8C3625;
+}
+
+.btn-warning {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-blanco);
+}
+
+.btn-warning:hover {
+  background-color: #9C7327;
+  border-color: #9C7327;
+  color: var(--color-blanco);
+}
+
+.btn-light {
+  background-color: var(--color-blanco);
+  border-color: var(--color-blanco);
+  color: var(--color-negro);
+}
+
+.btn-link {
+  color: var(--color-negro);
+  font-weight: 600;
+}
+
+.btn-outline-primary {
+  border-color: var(--color-negro);
+  color: var(--color-negro);
+}
+.btn-outline-primary:hover {
+  background-color: var(--color-negro);
+  border-color: var(--color-negro);
+  color: var(--color-blanco);
+}
+
+.btn-outline-secondary {
+  border-color: var(--borde-suave);
+  color: var(--color-texto);
+}
+.btn-outline-secondary:hover {
+  background-color: var(--color-texto);
+  border-color: var(--color-texto);
+  color: var(--color-blanco);
+}
+
+.btn-outline-success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.btn-outline-success:hover {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-blanco);
+}
+
+.btn-outline-danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+.btn-outline-danger:hover {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-blanco);
+}
+
+.btn-outline-info {
+  border-color: var(--color-info);
+  color: var(--color-info);
+}
+.btn-outline-info:hover {
+  background-color: var(--color-info);
+  border-color: var(--color-info);
+  color: var(--color-blanco);
+}
+
+.btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--color-blanco);
+}
+.btn-outline-light:hover {
+  background-color: var(--color-blanco);
+  border-color: var(--color-blanco);
+  color: var(--color-negro);
+}
+
+.btn-group .btn {
+  border-radius: var(--radio-sm);
+}
+
+/* -------------------- 5. CARDS -------------------- */
+.card {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card.h-100:hover,
+.card-catalogo:hover {
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-2px);
+}
+
+.card.border-warning {
+  border-color: var(--color-warning) !important;
+}
+
+.card.border-success {
+  border-color: var(--color-success) !important;
+}
+
+.card.border-danger {
+  border-color: var(--color-danger) !important;
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--color-negro);
+}
+
+.card-body h6.text-muted {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-img-top {
+  border-top-left-radius: var(--radio-md);
+  border-top-right-radius: var(--radio-md);
+}
+
+/* Formulario en panel */
+.divForm .card {
+  background: var(--color-blanco);
+}
+
+/* -------------------- 6. FORMULARIOS -------------------- */
+.form-label {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--color-negro);
+  margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+  font-family: var(--font-principal);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio-sm);
+  padding: 10px 14px;
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-negro);
+  box-shadow: 0 0 0 3px rgba(28, 27, 25, 0.08);
+}
+
+.form-control::placeholder {
+  color: #A6A297;
+}
+
+.form-text {
+  color: var(--color-eyebrow);
+  font-size: 12.5px;
+}
+
+.form-check-input {
+  border: 1px solid var(--borde-suave);
+}
+
+.form-check-input:checked {
+  background-color: var(--color-negro);
+  border-color: var(--color-negro);
+}
+
+.form-check-label {
+  font-size: 14px;
+  color: var(--color-texto);
+}
+
+/* Formulario login / register */
+.login,
+.register {
+  max-width: 520px;
+  margin: 60px auto;
+  background: var(--color-blanco);
+  padding: 40px 44px;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--borde-suave);
+  box-shadow: var(--sombra-card);
+}
+
+/* -------------------- 7. TABLAS -------------------- */
+.table {
+  color: var(--color-texto);
+  vertical-align: middle;
+}
+
+.table thead th {
+  background-color: var(--bg-crema);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--color-eyebrow);
+  border-bottom: 2px solid var(--borde-suave);
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+.table tbody tr:hover {
+  background-color: var(--bg-offwhite);
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: var(--bg-offwhite);
+}
+
+.table-light {
+  background-color: var(--bg-crema);
+}
+
+.table-secondary {
+  background-color: var(--color-secondary-bg) !important;
+}
+
+/* -------------------- 8. BADGES -------------------- */
+.badge {
+  font-family: var(--font-principal);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: .02em;
+  padding: 5px 10px;
+  border-radius: var(--radio-sm);
+}
+
+.badge.bg-secondary {
+  background-color: var(--color-secondary-bg) !important;
+  color: var(--color-secondary) !important;
+}
+
+.badge.bg-success {
+  background-color: var(--color-success-bg) !important;
+  color: var(--color-success) !important;
+}
+
+.badge.bg-warning {
+  background-color: var(--color-warning-bg) !important;
+  color: var(--color-warning) !important;
+}
+
+.badge.bg-danger {
+  background-color: var(--color-danger-bg) !important;
+  color: var(--color-danger) !important;
+}
+
+.badge.bg-info {
+  background-color: var(--color-info-bg) !important;
+  color: var(--color-info) !important;
+}
+
+.badge.text-dark {
+  color: var(--color-negro) !important;
+}
+
+/* -------------------- 9. ALERTAS -------------------- */
+.alert {
+  border: none;
+  border-radius: var(--radio-sm);
+  border-left: 4px solid transparent;
+  font-size: 14.5px;
+}
+
+.alert-danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-left-color: var(--color-danger);
+}
+
+.alert-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-left-color: var(--color-success);
+}
+
+.alert-warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-left-color: var(--color-warning);
+}
+
+.alert-dismissible .btn-close {
+  filter: none;
+}
+
+/* h3 usado como alerta inline en login/register */
+h3.alert {
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 12px 16px;
+}
+
+/* -------------------- 10. MODALES -------------------- */
+.modal-content {
+  border: none;
+  border-radius: var(--radio-md);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--borde-suave);
+}
+
+.modal-header .modal-title {
+  font-weight: 700;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--borde-suave);
+}
+
+/* -------------------- 11. UTILIDADES VARIAS -------------------- */
+.text-success { color: var(--color-success) !important; }
+.text-warning { color: var(--color-warning) !important; }
+.text-danger  { color: var(--color-danger) !important; }
+.text-info    { color: var(--color-info) !important; }
+
+.bg-secondary {
+  background-color: var(--color-secondary) !important;
+}
