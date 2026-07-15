@@ -75,30 +75,47 @@ class loginController {
 
         $nombre    = trim($_REQUEST['nombre']    ?? '');
         $apellido  = trim($_REQUEST['apellido']  ?? '');
+        $dni       = trim($_REQUEST['dni']       ?? '');
+        $telefono  = trim($_REQUEST['telefono']  ?? '');
         $email     = strtolower(trim($_REQUEST['email'] ?? ''));
         $password  = $_REQUEST['password']       ?? '';
         $password2 = $_REQUEST['password2']      ?? '';
         $rol       = $_REQUEST['rol']            ?? 'cliente';
 
-        if (empty($nombre) || empty($apellido) || empty($email) || empty($password)) {
-            $this->view->showRegister('Completá todos los campos.');
+        // Valores ya tipeados por el usuario, para repoblar el formulario si algo falla
+        // (nunca se repuebla la contraseña, por seguridad).
+        $datosPrevios = [
+            'nombre'   => $nombre,
+            'apellido' => $apellido,
+            'dni'      => $dni,
+            'telefono' => $telefono,
+            'email'    => $email,
+            'rol'      => $rol,
+        ];
+
+        if (empty($nombre) || empty($apellido) || empty($dni) || empty($telefono) || empty($email) || empty($password)) {
+            $this->view->showRegister('Completá todos los campos.', $datosPrevios);
             return;
         }
         if ($password !== $password2) {
-            $this->view->showRegister('Las contraseñas no coinciden.');
+            $this->view->showRegister('Las contraseñas no coinciden.', $datosPrevios);
             return;
         }
         if (strlen($password) < 8) {
-            $this->view->showRegister('La contraseña debe tener al menos 8 caracteres.');
+            $this->view->showRegister('La contraseña debe tener al menos 8 caracteres.', $datosPrevios);
             return;
         }
         if ($this->usuariosModel->existeEmail($email)) {
-            $this->view->showRegister('Ya existe una cuenta con ese email.');
+            $this->view->showRegister('Ya existe una cuenta con ese email.', $datosPrevios);
+            return;
+        }
+        if ($this->usuariosModel->existeDni($dni)) {
+            $this->view->showRegister('Ya existe una cuenta con ese DNI.', $datosPrevios);
             return;
         }
 
         $hash = password_hash($password, PASSWORD_BCRYPT);
-        $this->usuariosModel->insertUsuario($nombre, $apellido, null, $email, $hash, $rol);
+        $this->usuariosModel->insertUsuario($nombre, $apellido, $dni, $email, $hash, $rol, $telefono);
 
         $this->view->redirectLogin();
     }

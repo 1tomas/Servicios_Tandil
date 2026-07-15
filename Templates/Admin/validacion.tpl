@@ -18,7 +18,7 @@
             <div class="card p-3 h-100">
                 <h6>DNI — Frente</h6>
                 {if $profesional->ruta_foto_dni_frente}
-                    <img src="Public/uploads/docs/{$profesional->ruta_foto_dni_frente}"
+                    <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$profesional->ruta_foto_dni_frente}"
                          class="img-fluid rounded" alt="DNI frente">
                 {else}
                     <p class="text-muted">No subido.</p>
@@ -29,7 +29,7 @@
             <div class="card p-3 h-100">
                 <h6>DNI — Dorso</h6>
                 {if $profesional->ruta_foto_dni_dorso}
-                    <img src="Public/uploads/docs/{$profesional->ruta_foto_dni_dorso}"
+                    <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$profesional->ruta_foto_dni_dorso}"
                          class="img-fluid rounded" alt="DNI dorso">
                 {else}
                     <p class="text-muted">No subido.</p>
@@ -40,7 +40,7 @@
             <div class="card p-3 h-100">
                 <h6>Selfie sosteniendo el DNI</h6>
                 {if $profesional->ruta_foto_selfie}
-                    <img src="Public/uploads/docs/{$profesional->ruta_foto_selfie}"
+                    <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$profesional->ruta_foto_selfie}"
                          class="img-fluid rounded" alt="Selfie con DNI">
                 {else}
                     <p class="text-muted">No subido.</p>
@@ -51,7 +51,7 @@
             <div class="card p-3 h-100">
                 <h6>Comprobante CUIT/CUIL o matrícula <small class="text-muted">(opcional)</small></h6>
                 {if $profesional->ruta_comprobante}
-                    <img src="Public/uploads/docs/{$profesional->ruta_comprobante}"
+                    <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$profesional->ruta_comprobante}"
                          class="img-fluid rounded" alt="Comprobante">
                 {else}
                     <p class="text-muted">No subido.</p>
@@ -60,6 +60,12 @@
         </div>
     </div>
 
+    {if $profesional->motivo_rechazo}
+    <div class="alert alert-danger">
+        <strong>Rechazado anteriormente:</strong> {$profesional->motivo_rechazo}
+    </div>
+    {/if}
+
     <div class="card p-3">
         <div class="btn-group">
             <a href="validarDocumento/{$profesional->id}"
@@ -67,11 +73,33 @@
                onclick="return confirm('¿Aprobar el documento de {$profesional->nombre}? Su perfil pasará a estar visible en el catálogo.')">
                ✓ Aprobar documento
             </a>
-            <a href="rechazarDocumento/{$profesional->id}"
-               class="btn btn-danger"
-               onclick="return confirm('¿Rechazar el documento de {$profesional->nombre}? Deberá volver a subir sus archivos.')">
+            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalRechazo">
                ✕ Rechazar
-            </a>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de motivo de rechazo -->
+    <div class="modal fade" id="modalRechazo" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form action="rechazarDocumento/{$profesional->id}" method="POST">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Rechazar documentación de {$profesional->nombre}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label class="form-label">Motivo de rechazo</label>
+                        <textarea class="form-control" name="motivo" rows="3" required
+                                  placeholder="Ej: La foto del DNI está borrosa, no coincide con la selfie..."></textarea>
+                        <div class="form-text">El prestador va a ver este mensaje y va a tener que volver a subir sus documentos.</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger">Confirmar rechazo</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
     {else}

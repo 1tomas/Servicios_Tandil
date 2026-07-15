@@ -13,9 +13,10 @@
         {/if}
     </div>
 
-    {if $profesional->perfil_pendiente}
-        <div class="alert alert-warning mb-4">
-            ⏳ Cambiaste tu rubro. Tu perfil quedó oculto del catálogo hasta que un administrador lo revise nuevamente.
+    {if $profesional->motivo_rechazo}
+        <div class="alert alert-danger mb-4">
+            <strong>Tu documentación fue rechazada:</strong> {$profesional->motivo_rechazo}
+            <br><small>Volvé a subir los documentos corregidos más abajo.</small>
         </div>
     {/if}
 
@@ -92,28 +93,16 @@
 
         <div class="col-md-6">
             <div class="card p-4 mb-4">
-                <h5 class="mb-3">Mi perfil público</h5>
+                <h5 class="mb-3">Foto y contacto</h5>
                 <form action="profesional/guardarPerfil" method="POST" enctype="multipart/form-data">
 
                     <div class="mb-3">
                         <label class="form-label">Foto de perfil</label>
                         <input type="file" class="form-control" name="foto_perfil" accept="image/*">
                         {if $profesional->foto_perfil}
-                            <img src="Public/uploads/docs/{$profesional->foto_perfil}"
+                            <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$profesional->foto_perfil}"
                                  class="rounded-circle mt-2" style="width:80px; height:80px; object-fit:cover;">
                         {/if}
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Rubro</label>
-                        <input type="text" class="form-control" name="rubro"
-                               value="{$profesional->rubro}" placeholder="Ej: Plomería, Electricidad...">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Descripción de tu servicio</label>
-                        <textarea class="form-control" name="descripcion" rows="4"
-                                  placeholder="Contale a los clientes qué hacés...">{$profesional->descripcion_servicio}</textarea>
                     </div>
 
                     <div class="row">
@@ -137,7 +126,7 @@
                         </label>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100">Guardar perfil</button>
+                    <button type="submit" class="btn btn-primary w-100">Guardar</button>
                 </form>
             </div>
         </div>
@@ -147,29 +136,35 @@
         
         <div class="col-md-4">
             <div class="card p-4 border-primary">
-                <h5 class="mb-3 text-primary">Proponer Nuevo Servicio</h5>
-                <p class="small text-muted">Completá los datos y envialos para que un administrador los apruebe y los publique en el catálogo.</p>
+                <h5 class="mb-3 text-primary">Mi servicio</h5>
+                <p class="small text-muted">Elegí tu rubro y contale a los clientes qué servicio ofrecés dentro de ese rubro. Un administrador lo revisa antes de publicarlo.</p>
                 <form action="proponer" method="POST">
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Título del Servicio</label>
-                        <input type="text" class="form-control" name="titulo" required placeholder="Ej: Instalación de Aire Acondicionado">
+                        <label class="form-label fw-bold">Rubro</label>
+                        <select class="form-select" name="categoria" required>
+                            <option value="">Elegí tu rubro...</option>
+                            {foreach $categorias as $c}
+                                <option value="{$c}">{$c}</option>
+                            {/foreach}
+                        </select>
+                        <div class="form-text">Si no encontrás tu rubro, pedile a un administrador que lo agregue.</div>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Categoría (Rubro)</label>
-                        <input type="text" class="form-control" name="categoria" required placeholder="Ej: Refrigeración">
+                        <label class="form-label fw-bold">Nombre de tu servicio</label>
+                        <input type="text" class="form-control" name="titulo" required placeholder="Ej: Colocador de muebles">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-bold">Precio / Tarifa base</label>
+                        <label class="form-label fw-bold">Descripción</label>
+                        <textarea class="form-control" name="descripcion" rows="3" placeholder="Contale a los clientes en qué consiste tu servicio..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Precio</label>
                         <div class="input-group">
                             <span class="input-group-text">$</span>
                             <input type="number" class="form-control" name="precio" placeholder="0.00" step="0.01">
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Descripción detallada</label>
-                        <textarea class="form-control" name="descripcion" rows="3" placeholder="Detallá qué incluye y qué no incluye tu servicio..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Enviar a Revisión</button>
+                    <button type="submit" class="btn btn-primary w-100">Enviar a revisión</button>
                 </form>
             </div>
         </div>

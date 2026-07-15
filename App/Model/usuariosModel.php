@@ -61,12 +61,12 @@ class usuariosModel {
 
     // ── USUARIOS: CREACIÓN Y EDICIÓN ──────────────────────────────────────────
 
-    function insertUsuario($nombre, $apellido, $dni, $email, $passwordHash, $rol) {
+    function insertUsuario($nombre, $apellido, $dni, $email, $passwordHash, $rol, $telefono = null) {
         $query = $this->db->prepare('
-            INSERT INTO usuarios (nombre, apellido, dni, email, password_hash, rol)
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO usuarios (nombre, apellido, dni, email, password_hash, rol, telefono)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
         ');
-        $query->execute([$nombre, $apellido, $dni, $email, $passwordHash, $rol]);
+        $query->execute([$nombre, $apellido, $dni, $email, $passwordHash, $rol, $telefono]);
         return $this->db->lastInsertId();
     }
 
@@ -108,23 +108,42 @@ class usuariosModel {
     }
 
     function validarDocumento($id) {
-        $query = $this->db->prepare('UPDATE usuarios SET documento_validado=1 WHERE id=?');
+        $query = $this->db->prepare('UPDATE usuarios SET documento_validado = 1, motivo_rechazo = NULL WHERE id = ?');
         $query->execute([$id]);
     }
 
-    function rechazarDocumento($id) {
+    // Ya no borra la cuenta: guarda el motivo, limpia los documentos (para que
+    // el prestador vuelva a subirlos) y lo deja en estado pendiente de nuevo.
+    function rechazarDocumento($id, $motivo) {
         $archivos = $this->getArchivosUsuario($id);
-        $this->borrarArchivosFisicos($archivos);
-        $this->db->prepare('DELETE FROM usuarios WHERE id = ?')->execute([$id]);
+        $this->borrarArchivosFisicos($archivos, soloDocs: true); // conserva la foto de perfil
+
+        $query = $this->db->prepare('
+            UPDATE usuarios
+            SET ruta_foto_dni_frente = NULL,
+                ruta_foto_dni_dorso  = NULL,
+                ruta_foto_selfie     = NULL,
+                ruta_comprobante     = NULL,
+                documento_validado   = 0,
+                motivo_rechazo       = ?
+            WHERE id = ?
+        ');
+        $query->execute([$motivo, $id]);
     }
 
+    // COALESCE: si alguno de los 4 archivos no se reenvió (llega null), se
+    // conserva el que ya estaba guardado en vez de borrarlo.
     function updateDocumentosProfesional($id, $frente, $dorso, $selfie, $comprobante) {
         $query = $this->db->prepare('
             UPDATE usuarios
-            SET ruta_foto_dni_frente = ?, ruta_foto_dni_dorso = ?, ruta_foto_selfie = ?, ruta_comprobante = ?
+            SET ruta_foto_dni_frente = COALESCE(?, ruta_foto_dni_frente),
+                ruta_foto_dni_dorso  = COALESCE(?, ruta_foto_dni_dorso),
+                ruta_foto_selfie     = COALESCE(?, ruta_foto_selfie),
+                ruta_comprobante     = COALESCE(?, ruta_comprobante),
+                motivo_rechazo       = NULL
             WHERE id = ?
         ');
-        $query->execute([$frente, $dorso, $selfie, $comprobante, $id]);
+        $query->execute([$frente ?: null, $dorso ?: null, $selfie ?: null, $comprobante ?: null, $id]);
     }
 
     // ── PERFIL DEL PROFESIONAL ────────────────────────────────────────────────
@@ -134,26 +153,18 @@ class usuariosModel {
         $query->execute([$ruta, $id]);
     }
 
-    function updatePerfilProfesional($id, $rubro, $descripcion, $whatsapp, $telefono, $acepta_resenas) {
-        $rubroAnterior = trim((string) $this->getRubroActual($id));
-        $rubroNuevo    = trim((string) $rubro);
-        $cambioRubro   = ($rubroAnterior !== '') && ($rubroAnterior !== $rubroNuevo);
-
+    function updatePerfilProfesional($id, $whatsapp, $telefono, $acepta_resenas) {
         $query = $this->db->prepare('
             UPDATE usuarios
-            SET rubro = ?, descripcion_servicio = ?, whatsapp = ?, telefono = ?, acepta_resenas = ?,
-                perfil_pendiente = perfil_pendiente OR ?
+            SET whatsapp = ?, telefono = ?, acepta_resenas = ?
             WHERE id = ?
         ');
-        $query->execute([$rubro, $descripcion, $whatsapp, $telefono, $acepta_resenas, $cambioRubro ? 1 : 0, $id]);
-
-        return $cambioRubro;
+        $query->execute([$whatsapp, $telefono, $acepta_resenas, $id]);
     }
 
     function getProfesionalConPromedio($prestador_id) {
         $sql = "SELECT u.id, u.nombre, u.apellido, u.email, u.creado_en,
-                       u.foto_perfil, u.rubro, u.descripcion_servicio,
-                       u.whatsapp, u.telefono, u.acepta_resenas,
+                       u.foto_perfil, u.whatsapp, u.telefono, u.acepta_resenas,
                        COALESCE(AVG(r.puntuacion), 0) AS promedio_puntuacion,
                        COUNT(r.id) AS cantidad_resenas
                 FROM usuarios u
@@ -170,29 +181,11 @@ class usuariosModel {
         return $query->fetch(PDO::FETCH_OBJ);
     }
 
-    // ── MODERACIÓN DE PERFILES ────────────────────────────────────────────────
-
-    function getPerfilesPendientes() {
-        $query = $this->db->prepare('
-            SELECT * FROM usuarios
-            WHERE perfil_pendiente = 1 AND rol = "prestador" AND activo = 1
-            ORDER BY creado_en ASC
-        ');
-        $query->execute();
-        return $query->fetchAll(PDO::FETCH_OBJ);
-    }
-
-    function aprobarPerfil($id) {
-        $query = $this->db->prepare('UPDATE usuarios SET perfil_pendiente = 0 WHERE id = ?');
-        $query->execute([$id]);
-    }
-
     // ── CATÁLOGO Y ESTADÍSTICAS ───────────────────────────────────────────────
 
     function getServiciosAprobados($categoria = null) {
         $sql = "SELECT s.id AS servicio_id, s.titulo, s.descripcion, s.categoria, s.precio,
                        u.id AS profesional_id, u.nombre, u.apellido, u.foto_perfil,
-                       u.descripcion_servicio,
                        COALESCE(AVG(r.puntuacion), 0) AS promedio_puntuacion,
                        COUNT(r.id) AS cantidad_resenas
                 FROM servicios s
@@ -201,8 +194,7 @@ class usuariosModel {
                 LEFT JOIN resenas r ON c.id = r.contratacion_id
                 WHERE s.estado = 'aprobado'
                   AND u.activo = 1
-                  AND u.documento_validado = 1
-                  AND u.perfil_pendiente = 0";
+                  AND u.documento_validado = 1";
 
         $params = [];
         if (!empty($categoria)) {
@@ -238,13 +230,6 @@ class usuariosModel {
 
     // ── HELPERS PRIVADOS ──────────────────────────────────────────────────────
 
-    private function getRubroActual($id) {
-        $query = $this->db->prepare('SELECT rubro FROM usuarios WHERE id = ?');
-        $query->execute([$id]);
-        $valor = $query->fetchColumn();
-        return $valor === false ? null : $valor;
-    }
-
     private function getArchivosUsuario($id) {
         $sql = "SELECT ruta_foto_dni_frente, ruta_foto_dni_dorso, ruta_foto_selfie, ruta_comprobante, foto_perfil
                 FROM usuarios WHERE id = ?";
@@ -253,7 +238,7 @@ class usuariosModel {
         return $query->fetch(PDO::FETCH_OBJ);
     }
 
-    private function borrarArchivosFisicos($archivos) {
+    private function borrarArchivosFisicos($archivos, $soloDocs = false) {
         if (!$archivos) return;
 
         $rutas = [
@@ -261,8 +246,10 @@ class usuariosModel {
             $archivos->ruta_foto_dni_dorso,
             $archivos->ruta_foto_selfie,
             $archivos->ruta_comprobante,
-            $archivos->foto_perfil,
         ];
+        if (!$soloDocs) {
+            $rutas[] = $archivos->foto_perfil;
+        }
 
         foreach ($rutas as $archivo) {
             if (!empty($archivo)) {

@@ -24,7 +24,7 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100 shadow-sm">
                     {if $p->foto_perfil}
-                        <img src="Public/uploads/docs/{$p->foto_perfil}"
+                        <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$p->foto_perfil}"
                              class="card-img-top" style="height:200px; object-fit:cover;"
                              alt="{$p->nombre}">
                     {else}
@@ -40,8 +40,9 @@
                             <span class="badge bg-secondary mb-2">{$p->categoria}</span>
                         {/if}
 
+                        <p class="mb-1"><strong>{$p->titulo}</strong></p>
                         <p class="card-text text-muted">
-                            {$p->descripcion_servicio|default:'Sin descripción.'|truncate:90}
+                            {$p->descripcion|default:'Sin descripción.'|truncate:90}
                         </p>
 
                         <div class="mb-2">

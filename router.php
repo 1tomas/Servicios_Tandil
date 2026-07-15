@@ -49,13 +49,13 @@ switch ($params[0]) {
     case 'verValidacion':
         $adminController->verValidacion($params[1]);
         break;
-    case 'aprobarPerfil':
-        $adminController->aprobarPerfil($params[1]);
-        break;
 
     // ── ADMIN: CATEGORÍAS ─────────────────────────────────────────────────────
     case 'categoriasHome':
         $adminController->categoriasHome();
+        break;
+    case 'crearCategoria':
+        $adminController->crearCategoria();
         break;
     case 'editCategoria':
         $adminController->editCategoria();

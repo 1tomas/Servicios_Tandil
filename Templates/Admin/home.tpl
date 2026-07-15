@@ -60,7 +60,7 @@
                             <td>{$u->creado_en|date_format:'%d/%m/%Y'}</td>
                             <td>
                                 {if $u->ruta_foto_dni_frente}
-                                    <a href="Public/uploads/docs/{$u->ruta_foto_dni_frente}" target="_blank"
+                                    <a href="{$smarty.const.BASE_URL}Public/uploads/docs/{$u->ruta_foto_dni_frente}" target="_blank"
                                        class="btn btn-sm btn-outline-secondary">Ver foto</a>
                                 {else}
                                     <span class="text-muted">Sin archivo</span>
@@ -90,54 +90,6 @@
                         <tr>
                             <td colspan="7" class="text-center text-muted py-4">
                                 ✅ No hay documentos pendientes.
-                            </td>
-                        </tr>
-                    {/if}
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- Perfiles pendientes de re-moderación por cambio de rubro -->
-    <div class="card p-3 mt-4">
-        <h4 class="mb-3">Perfiles pendientes de re-moderación
-            <span class="badge bg-warning text-dark">{$perfiles_pendientes|count}</span>
-        </h4>
-        <p class="text-muted small">
-            Estos prestadores cambiaron su rubro y quedaron ocultos del catálogo hasta su revisión.
-        </p>
-        <div class="table-responsive">
-            <table class="table table-hover" id="tablaPerfilesPendientes">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Nombre</th>
-                        <th>Rubro nuevo</th>
-                        <th>Descripción</th>
-                        <th class="text-center">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {if $perfiles_pendientes}
-                        {foreach $perfiles_pendientes as $p}
-                        <tr>
-                            <td>{$p->id}</td>
-                            <td><strong>{$p->nombre} {$p->apellido}</strong></td>
-                            <td><span class="badge bg-secondary">{$p->rubro}</span></td>
-                            <td><small class="text-muted">{$p->descripcion_servicio|truncate:60}</small></td>
-                            <td class="text-center">
-                                <a href="aprobarPerfil/{$p->id}"
-                                   class="btn btn-sm btn-success"
-                                   onclick="return confirm('¿Aprobar el nuevo rubro de {$p->nombre}? Volverá a ser visible en el catálogo.')">
-                                   ✓ Aprobar
-                                </a>
-                            </td>
-                        </tr>
-                        {/foreach}
-                    {else}
-                        <tr>
-                            <td colspan="5" class="text-center text-muted py-4">
-                                ✅ No hay perfiles pendientes de revisión.
                             </td>
                         </tr>
                     {/if}

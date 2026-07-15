@@ -8,12 +8,12 @@
             <div class="col-md-6 mb-3">
                 <label for="nombre" class="form-label">Nombre</label>
                 <input type="text" class="form-control" id="nombre" name="nombre"
-                       placeholder="Ingresá tu nombre" required>
+                       value="{$datos.nombre}" placeholder="Ingresá tu nombre" required>
             </div>
             <div class="col-md-6 mb-3">
                 <label for="apellido" class="form-label">Apellido</label>
                 <input type="text" class="form-control" id="apellido" name="apellido"
-                       placeholder="Ingresá tu apellido" required>
+                       value="{$datos.apellido}" placeholder="Ingresá tu apellido" required>
             </div>
         </div>
 
@@ -21,22 +21,29 @@
             <div class="col-md-6 mb-3">
                 <label for="dni" class="form-label">DNI</label>
                 <input type="text" class="form-control" id="dni" name="dni"
-                       placeholder="Sin puntos ni espacios" required>
+                       value="{$datos.dni}" placeholder="Sin puntos ni espacios" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="telefono" class="form-label">Teléfono celular</label>
+                <input type="tel" class="form-control" id="telefono" name="telefono"
+                       value="{$datos.telefono}" placeholder="Ej: 2494123456" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="email" name="email"
+                       value="{$datos.email}" aria-describedby="emailHelp" placeholder="Ingresá tu e-mail" required>
+                <div id="emailHelp" class="form-text">Tus datos están a salvo.</div>
             </div>
             <div class="col-md-6 mb-3">
                 <label for="rol" class="form-label">Tipo de cuenta</label>
                 <select class="form-select" id="rol" name="rol">
-                    <option value="cliente">Cliente</option>
-                    <option value="prestador">Prestador de servicios</option>
+                    <option value="cliente" {if $datos.rol == "cliente"}selected{/if}>Cliente</option>
+                    <option value="prestador" {if $datos.rol == "prestador"}selected{/if}>Prestador de servicios</option>
                 </select>
             </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="email" class="form-label">Correo electrónico</label>
-            <input type="email" class="form-control" id="email" name="email"
-                   aria-describedby="emailHelp" placeholder="Ingresá tu e-mail" required>
-            <div id="emailHelp" class="form-text">Tus datos están a salvo.</div>
         </div>
 
         <div class="row">

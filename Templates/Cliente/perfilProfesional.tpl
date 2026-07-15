@@ -9,7 +9,7 @@
         <div class="col-md-4">
             <div class="card p-3 text-center mb-4">
                 {if $profesional->foto_perfil}
-                    <img src="Public/uploads/docs/{$profesional->foto_perfil}"
+                    <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$profesional->foto_perfil}"
                          class="rounded-circle mb-3 mx-auto"
                          style="width:140px; height:140px; object-fit:cover;"
                          alt="{$profesional->nombre}">
@@ -20,9 +20,6 @@
                     </div>
                 {/if}
                 <h4>{$profesional->nombre} {$profesional->apellido}</h4>
-                {if $profesional->rubro}
-                    <span class="badge bg-secondary mb-2">{$profesional->rubro}</span>
-                {/if}
 <div class="mb-3">
     {if $profesional->cantidad_resenas > 0}
         <span class="text-warning fs-5">★</span>
@@ -52,8 +49,21 @@
 
         <div class="col-md-8">
             <div class="card p-4 mb-4">
-                <h5>Sobre el servicio</h5>
-                <p>{$profesional->descripcion_servicio|default:'Sin descripción.'}</p>
+                <h5 class="mb-3">Servicios que ofrece</h5>
+                {if $servicios}
+                    {foreach $servicios as $s}
+                    <div class="border-bottom pb-3 mb-3">
+                        <span class="badge bg-secondary mb-1">{$s->categoria}</span>
+                        <h6 class="mb-1">{$s->titulo}</h6>
+                        <p class="text-muted mb-1">{$s->descripcion|default:'Sin descripción.'}</p>
+                        {if $s->precio}
+                            <strong>${$s->precio}</strong>
+                        {/if}
+                    </div>
+                    {/foreach}
+                {else}
+                    <p class="text-muted mb-0">Este profesional todavía no tiene servicios publicados.</p>
+                {/if}
             </div>
 
                             {if isset($smarty.get.exito)}

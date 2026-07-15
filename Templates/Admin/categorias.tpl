@@ -7,6 +7,19 @@
         <a href="{$smarty.const.BASE_URL}home" class="btn btn-secondary">Volver al Panel</a>
     </div>
 
+    <!-- Nueva categoría -->
+    <div class="card p-3 mb-4">
+        <form action="crearCategoria" method="POST" class="row g-2 align-items-end">
+            <div class="col-auto flex-grow-1">
+                <label class="form-label mb-1">Nueva categoría</label>
+                <input type="text" class="form-control" name="nombre" placeholder="Ej: Jardinería" required>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">+ Agregar</button>
+            </div>
+        </form>
+    </div>
+
     <!-- Categorías activas -->
     <div class="card p-3 mb-4">
         <h5 class="mb-3">Categorías activas</h5>

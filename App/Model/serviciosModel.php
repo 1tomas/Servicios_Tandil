@@ -171,4 +171,16 @@ class serviciosModel {
         $q->execute();
         return $q->fetchAll(PDO::FETCH_COLUMN);
     }
+
+    // Servicios aprobados de un prestador puntual (para su página pública)
+    function getServiciosAprobadosByPrestador($prestador_id) {
+        $query = $this->db->prepare('
+            SELECT id, titulo, categoria, descripcion, precio
+            FROM servicios
+            WHERE prestador_id = ? AND estado = "aprobado"
+            ORDER BY creado_en DESC
+        ');
+        $query->execute([$prestador_id]);
+        return $query->fetchAll(PDO::FETCH_OBJ);
+    }
 }

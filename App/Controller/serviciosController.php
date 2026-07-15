@@ -144,6 +144,13 @@ class serviciosController {
             exit();
         }
 
+        // La categoría tiene que ser una de las que el administrador definió;
+        // así el admin siempre puede validar que el servicio corresponda a su rubro.
+        if (!in_array($categoria, $this->serviciosModel->getCategorias(), true)) {
+            header("Location: " . BASE_URL . "profesional/panel?error=" . urlencode("Elegí una categoría válida de la lista."));
+            exit();
+        }
+
         $this->serviciosModel->crearServicioPendiente($titulo, $descripcion, $categoria, $precio, $prestadorId);
 
         header("Location: " . BASE_URL . "profesional/panel?exito=" . urlencode("Tu propuesta de servicio fue enviada a revisión."));

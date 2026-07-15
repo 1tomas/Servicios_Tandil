@@ -106,7 +106,8 @@ class usuariosController {
         if (session_status() === PHP_SESSION_NONE) session_start();
         $this->authHelper->checkAdmin();
 
-        $this->model->rechazarDocumento($id);
+        $motivo = trim($_REQUEST['motivo'] ?? 'No especificado');
+        $this->model->rechazarDocumento($id, $motivo);
         $this->view->redirectHome();
     }
 }

@@ -32,9 +32,8 @@ class adminController {
         $statsUsuarios      = $this->usuariosModel->contarEstados();
         $statsServicios     = $this->serviciosModel->contarEstados();
         $pendientes         = $this->usuariosModel->getUsuariosPendientes();
-        $perfilesPendientes = $this->usuariosModel->getPerfilesPendientes();
 
-        $this->view->showHome($statsUsuarios, $statsServicios, $pendientes, $perfilesPendientes);
+        $this->view->showHome($statsUsuarios, $statsServicios, $pendientes);
     }
 
     // ── VALIDACIÓN DE DOCUMENTOS ──────────────────────────────────────────────
@@ -47,18 +46,6 @@ class adminController {
         $this->view->showValidacion($profesional);
     }
 
-    // ── MODERACIÓN DE PERFILES ────────────────────────────────────────────────
-
-    function aprobarPerfil($id) {
-        if (session_status() === PHP_SESSION_NONE) session_start();
-        $this->authHelper->checkAdmin();
-
-        $this->usuariosModel->aprobarPerfil($id);
-
-        header("Location: " . BASE_URL . "home");
-        exit();
-    }
-
     // ── GESTIÓN DE CATEGORÍAS ─────────────────────────────────────────────────
 
     function categoriasHome() {
@@ -69,6 +56,19 @@ class adminController {
         $categoriasHuerfanas = $this->serviciosModel->getCategoriasHuerfanas();
 
         $this->view->showCategorias($categorias, $categoriasHuerfanas);
+    }
+
+    function crearCategoria() {
+        if (session_status() === PHP_SESSION_NONE) session_start();
+        $this->authHelper->checkAdmin();
+
+        $nombre = trim($_REQUEST['nombre'] ?? '');
+        if ($nombre !== '') {
+            $this->serviciosModel->restaurarCategoria($nombre); // INSERT IGNORE, sirve igual para alta nueva
+        }
+
+        header("Location: " . BASE_URL . "categoriasHome");
+        exit();
     }
 
     function editCategoria() {

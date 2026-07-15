@@ -10,6 +10,7 @@ class usuariosView {
 
     function __construct() {
         $this->smarty = new Smarty();
+        $this->smarty->escape_html = true; // Previene XSS: escapa HTML por defecto en todas las variables
     }
 
     function showUsuarios($usuarios, $filtroRol = '') {

@@ -10,6 +10,7 @@ class loginView {
 
     function __construct() {
         $this->smarty = new Smarty();
+        $this->smarty->escape_html = true; // Previene XSS: escapa HTML por defecto en todas las variables
     }
 
     function showLogin($error = '') {
@@ -18,9 +19,20 @@ class loginView {
         $this->smarty->display('./Templates/Auth/login.tpl');
     }
 
-    function showRegister($error = '') {
+    function showRegister($error = '', $datosPrevios = []) {
+        $defaults = [
+            'nombre'   => '',
+            'apellido' => '',
+            'dni'      => '',
+            'telefono' => '',
+            'email'    => '',
+            'rol'      => 'cliente',
+        ];
+        $datos = array_merge($defaults, $datosPrevios);
+
         $this->smarty->assign('titulo', 'Crear cuenta');
         $this->smarty->assign('error',  $error);
+        $this->smarty->assign('datos',  $datos);
         $this->smarty->display('./Templates/Auth/register.tpl');
     }
 

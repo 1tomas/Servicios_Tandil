@@ -16,17 +16,11 @@
         <div class="row mb-3">
             <div class="col-md-6">
                 <label for="categoria" class="form-label">Categoría</label>
-                <input type="text" class="form-control" id="categoria" name="categoria"
-                       value="{$servicio->categoria}"
-                       list="categorias-edit-list">
-                <datalist id="categorias-edit-list">
-                    {foreach $usuarios as $u}
+                <select class="form-select" id="categoria" name="categoria" required>
+                    {foreach $categorias as $c}
+                        <option value="{$c}" {if $servicio->categoria == $c}selected{/if}>{$c}</option>
                     {/foreach}
-                    <option value="Hogar">
-                    <option value="Tecnología">
-                    <option value="Salud">
-                    <option value="Educación">
-                </datalist>
+                </select>
             </div>
             <div class="col-md-3">
                 <label for="precio" class="form-label">Precio (AR$)</label>
