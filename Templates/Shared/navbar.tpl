@@ -4,7 +4,11 @@
            href="{if isset($smarty.session.readyLogged) && $smarty.session.rol == 'admin'}home{else}catalogo{/if}">
            AppServicios
         </a>
-        <div class="collapse navbar-collapse">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                aria-controls="navbarMain" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
             <ul class="navbar-nav me-auto">
 
                 {if isset($smarty.session.readyLogged) && $smarty.session.rol == 'admin'}

@@ -13,17 +13,21 @@ class clienteView {
         $this->smarty->escape_html = true; // Previene XSS: escapa HTML por defecto en todas las variables
     }
 
-    function showCatalogo($profesionales, $rubros, $rubroActivo) {
+    function showCatalogo($profesionales, $rubros, $rubroActivo, $busqueda = '', $pagina = 1, $totalPaginas = 1) {
         $this->smarty->assign('profesionales', $profesionales);
         $this->smarty->assign('rubros',        $rubros);
         $this->smarty->assign('rubro_activo',  $rubroActivo);
+        $this->smarty->assign('busqueda',      $busqueda);
+        $this->smarty->assign('pagina',        $pagina);
+        $this->smarty->assign('total_paginas', $totalPaginas);
         $this->smarty->display('./Templates/Cliente/catalogo.tpl');
     }
 
-    function showProfesional($profesional, $resenas, $yaReseno) {
+    function showProfesional($profesional, $resenas, $yaReseno, $servicios = []) {
         $this->smarty->assign('profesional', $profesional);
         $this->smarty->assign('resenas',     $resenas);
         $this->smarty->assign('ya_reseno',   $yaReseno);
+        $this->smarty->assign('servicios',   $servicios);
         $this->smarty->display('./Templates/Cliente/perfilProfesional.tpl');
     }
 

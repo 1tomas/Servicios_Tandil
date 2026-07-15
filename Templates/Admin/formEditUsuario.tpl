@@ -4,6 +4,7 @@
         <div class="alert alert-danger">{$error}</div>
     {/if}
     <form action="editUsuario/{$usuario->id}" method="POST">
+    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
 
         <div class="row mb-3">
             <div class="col-md-6">

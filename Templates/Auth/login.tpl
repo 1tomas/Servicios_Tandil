@@ -3,6 +3,7 @@
 <div class="container">
     <h1>{$titulo}</h1>
     <form method="POST" action="loginVerify" class="login">
+    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
         <div class="mb-3">
             <label for="email" class="form-label">Correo electrónico</label>
             <input type="email" class="form-control" id="email" name="email"

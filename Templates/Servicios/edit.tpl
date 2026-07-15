@@ -1,6 +1,7 @@
 <div class="container mt-4">
     <h5>Editar servicio</h5>
     <form action="editServicio/{$servicio->id}" method="POST">
+    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
 
         <div class="mb-3">
             <label for="titulo" class="form-label">Título</label>

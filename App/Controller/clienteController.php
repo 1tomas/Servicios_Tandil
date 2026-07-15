@@ -2,6 +2,7 @@
 // App/Controller/clienteController.php
 
 require_once './App/Model/usuariosModel.php';
+require_once './App/Model/serviciosModel.php';
 require_once './App/Model/resenasModel.php';
 require_once './App/View/clienteView.php';
 include_once './Helpers/auth.helper.php';
@@ -9,15 +10,17 @@ include_once './Helpers/auth.helper.php';
 class clienteController {
 
     private $usuariosModel;
+    private $serviciosModel;
     private $resenasModel;
     private $view;
     private $authHelper;
 
     function __construct() {
-        $this->usuariosModel = new usuariosModel();
-        $this->resenasModel  = new resenasModel();
-        $this->view          = new clienteView();
-        $this->authHelper    = new AuthHelper();
+        $this->usuariosModel  = new usuariosModel();
+        $this->serviciosModel = new serviciosModel();
+        $this->resenasModel   = new resenasModel();
+        $this->view           = new clienteView();
+        $this->authHelper     = new AuthHelper();
     }
 
     // ── CATÁLOGO ──────────────────────────────────────────────────────────────
@@ -25,15 +28,23 @@ class clienteController {
     function catalogo() {
         if (session_status() === PHP_SESSION_NONE) session_start();
 
-        $rubro         = $_REQUEST['rubro'] ?? '';
-        $profesionales = $this->usuariosModel->getServiciosAprobados($rubro);
+        $rubro    = $_REQUEST['rubro']  ?? '';
+        $busqueda = trim($_REQUEST['q'] ?? '');
+        $pagina   = max(1, (int) ($_REQUEST['pagina'] ?? 1));
+
+        $porPagina = 12;
+        $offset    = ($pagina - 1) * $porPagina;
+
+        $profesionales = $this->usuariosModel->getServiciosAprobados($rubro, $busqueda, $porPagina, $offset);
+        $total         = $this->usuariosModel->contarServiciosAprobados($rubro, $busqueda);
+        $totalPaginas  = max(1, (int) ceil($total / $porPagina));
         $rubros        = $this->usuariosModel->getCategorias();
 
         foreach ($profesionales as $p) {
             $p->estrellas = $this->renderEstrellas($p->promedio_puntuacion);
         }
 
-        $this->view->showCatalogo($profesionales, $rubros, $rubro);
+        $this->view->showCatalogo($profesionales, $rubros, $rubro, $busqueda, $pagina, $totalPaginas);
     }
 
     // ── PERFIL DEL PROFESIONAL ────────────────────────────────────────────────
@@ -43,6 +54,7 @@ class clienteController {
 
         $profesional = $this->usuariosModel->getProfesionalConPromedio($id);
         $resenas     = $this->resenasModel->getResenasByProfesional($id);
+        $servicios   = $this->serviciosModel->getServiciosAprobadosByPrestador($id);
 
         if ($profesional) {
             $profesional->estrellas = $this->renderEstrellas($profesional->promedio_puntuacion);
@@ -56,7 +68,7 @@ class clienteController {
             $yaReseno = $this->resenasModel->yaReseno($id, $_SESSION['id']);
         }
 
-        $this->view->showProfesional($profesional, $resenas, $yaReseno);
+        $this->view->showProfesional($profesional, $resenas, $yaReseno, $servicios);
     }
 
     // ── RESEÑAS ───────────────────────────────────────────────────────────────

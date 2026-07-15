@@ -402,6 +402,26 @@ code {
   box-shadow: var(--sombra-card);
 }
 
+@media (max-width: 576px) {
+  .login,
+  .register {
+    margin: 24px auto;
+    padding: 28px 20px;
+  }
+
+  .navbar-collapse.show .navbar-nav,
+  .navbar-collapse.collapsing .navbar-nav {
+    margin-bottom: 12px;
+  }
+
+  .navbar-collapse.show .d-flex,
+  .navbar-collapse.collapsing .d-flex {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+}
+
 /* -------------------- 7. TABLAS -------------------- */
 .table {
   color: var(--color-texto);

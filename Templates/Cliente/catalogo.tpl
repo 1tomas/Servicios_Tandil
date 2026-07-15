@@ -3,9 +3,12 @@
 
 <div class="container">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3>Profesionales disponibles</h3>
-        <form method="GET" action="catalogo" class="d-flex">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h3 class="mb-0">Profesionales disponibles</h3>
+        <form method="GET" action="catalogo" class="d-flex gap-2 flex-wrap">
+            <input type="hidden" name="action" value="catalogo">
+            <input type="search" class="form-control" name="q" value="{$busqueda}"
+                   placeholder="Buscar por servicio o nombre..." style="min-width:220px;">
             <select class="form-select" name="rubro" onchange="this.form.submit()">
                 <option value="">Todos los rubros</option>
                 {foreach $rubros as $r}
@@ -14,7 +17,7 @@
                     </option>
                 {/foreach}
             </select>
-            <input type="hidden" name="action" value="catalogo">
+            <button type="submit" class="btn btn-primary">Buscar</button>
         </form>
     </div>
 
@@ -61,10 +64,31 @@
             {/foreach}
         {else}
             <div class="col-12">
-                <p class="text-center text-muted py-5">No hay profesionales disponibles en este rubro todavía.</p>
+                <p class="text-center text-muted py-5">
+                    {if $busqueda}
+                        No encontramos resultados para "{$busqueda}".
+                    {else}
+                        No hay profesionales disponibles en este rubro todavía.
+                    {/if}
+                </p>
             </div>
         {/if}
     </div>
+
+    {if $total_paginas > 1}
+    <nav class="d-flex justify-content-center mt-3 mb-5">
+        <ul class="pagination">
+            {for $p=1 to $total_paginas}
+                <li class="page-item {if $p == $pagina}active{/if}">
+                    <a class="page-link"
+                       href="catalogo?pagina={$p}{if $rubro_activo}&rubro={$rubro_activo|escape:'url'}{/if}{if $busqueda}&q={$busqueda|escape:'url'}{/if}">
+                        {$p}
+                    </a>
+                </li>
+            {/for}
+        </ul>
+    </nav>
+    {/if}
 </div>
 
 {include file="Templates/Shared/footer.tpl"}

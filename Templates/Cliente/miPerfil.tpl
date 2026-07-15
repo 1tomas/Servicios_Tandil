@@ -18,6 +18,7 @@
 
             <div class="card p-4">
                 <form action="guardarMiPerfil" method="POST">
+    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
 
                     <div class="row mb-3">
                         <div class="col-md-6">

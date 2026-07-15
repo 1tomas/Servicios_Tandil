@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 07:34:11
+/* Smarty version 5.8.0, created on 2026-07-15 13:43:57
   from 'file:./Templates/Cliente/catalogo.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a571bd3de7f72_65483368',
+  'unifunc' => 'content_6a57727dbf1d65_79163139',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '34b1c5c8844c7b652381931560266e8a34ad6b86' => 
     array (
       0 => './Templates/Cliente/catalogo.tpl',
-      1 => 1784103232,
+      1 => 1784126304,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a571bd3de7f72_65483368 (\Smarty\Template $_smarty_tpl) {
+function content_6a57727dbf1d65_79163139 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Cliente';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
@@ -31,9 +31,13 @@ $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl
 
 <div class="container">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3>Profesionales disponibles</h3>
-        <form method="GET" action="catalogo" class="d-flex">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h3 class="mb-0">Profesionales disponibles</h3>
+        <form method="GET" action="catalogo" class="d-flex gap-2 flex-wrap">
+            <input type="hidden" name="action" value="catalogo">
+            <input type="search" class="form-control" name="q" value="<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('busqueda')), ENT_QUOTES, 'UTF-8');?>
+"
+                   placeholder="Buscar por servicio o nombre..." style="min-width:220px;">
             <select class="form-select" name="rubro" onchange="this.form.submit()">
                 <option value="">Todos los rubros</option>
                 <?php
@@ -51,7 +55,7 @@ $foreach0DoElse = false;
 }
 $_smarty_tpl->getSmarty()->getRuntime('Foreach')->restore($_smarty_tpl, 1);?>
             </select>
-            <input type="hidden" name="action" value="catalogo">
+            <button type="submit" class="btn btn-primary">Buscar</button>
         </form>
     </div>
 
@@ -117,10 +121,43 @@ Public/uploads/docs/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue
 $_smarty_tpl->getSmarty()->getRuntime('Foreach')->restore($_smarty_tpl, 1);?>
         <?php } else { ?>
             <div class="col-12">
-                <p class="text-center text-muted py-5">No hay profesionales disponibles en este rubro todavía.</p>
+                <p class="text-center text-muted py-5">
+                    <?php if ($_smarty_tpl->getValue('busqueda')) {?>
+                        No encontramos resultados para "<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('busqueda')), ENT_QUOTES, 'UTF-8');?>
+".
+                    <?php } else { ?>
+                        No hay profesionales disponibles en este rubro todavía.
+                    <?php }?>
+                </p>
             </div>
         <?php }?>
     </div>
+
+    <?php if ($_smarty_tpl->getValue('total_paginas') > 1) {?>
+    <nav class="d-flex justify-content-center mt-3 mb-5">
+        <ul class="pagination">
+            <?php
+$_smarty_tpl->assign('p', null);$_smarty_tpl->tpl_vars['p']->step = 1;$_smarty_tpl->tpl_vars['p']->total = (int) ceil(($_smarty_tpl->tpl_vars['p']->step > 0 ? $_smarty_tpl->getValue('total_paginas')+1 - (1) : 1-($_smarty_tpl->getValue('total_paginas'))+1)/abs($_smarty_tpl->tpl_vars['p']->step));
+if ($_smarty_tpl->tpl_vars['p']->total > 0) {
+for ($_smarty_tpl->tpl_vars['p']->value = 1, $_smarty_tpl->tpl_vars['p']->iteration = 1;$_smarty_tpl->tpl_vars['p']->iteration <= $_smarty_tpl->tpl_vars['p']->total;$_smarty_tpl->tpl_vars['p']->value += $_smarty_tpl->tpl_vars['p']->step, $_smarty_tpl->tpl_vars['p']->iteration++) {
+$_smarty_tpl->tpl_vars['p']->first = $_smarty_tpl->tpl_vars['p']->iteration === 1;$_smarty_tpl->tpl_vars['p']->last = $_smarty_tpl->tpl_vars['p']->iteration === $_smarty_tpl->tpl_vars['p']->total;?>
+                <li class="page-item <?php if ($_smarty_tpl->getValue('p') == $_smarty_tpl->getValue('pagina')) {?>active<?php }?>">
+                    <a class="page-link"
+                       href="catalogo?pagina=<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('p')), ENT_QUOTES, 'UTF-8');
+if ($_smarty_tpl->getValue('rubro_activo')) {?>&rubro=<?php echo rawurlencode((string)$_smarty_tpl->getValue('rubro_activo'));
+}
+if ($_smarty_tpl->getValue('busqueda')) {?>&q=<?php echo rawurlencode((string)$_smarty_tpl->getValue('busqueda'));
+}?>">
+                        <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('p')), ENT_QUOTES, 'UTF-8');?>
+
+                    </a>
+                </li>
+            <?php }
+}
+?>
+        </ul>
+    </nav>
+    <?php }?>
 </div>
 
 <?php $_smarty_tpl->renderSubTemplate("file:Templates/Shared/footer.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);

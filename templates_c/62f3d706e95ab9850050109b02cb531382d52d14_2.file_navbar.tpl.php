@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-13 23:27:13
+/* Smarty version 5.8.0, created on 2026-07-15 13:44:02
   from 'file:Templates/Shared/navbar.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a55583170beb0_98216478',
+  'unifunc' => 'content_6a577282927a75_14000875',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '62f3d706e95ab9850050109b02cb531382d52d14' => 
     array (
       0 => 'Templates/Shared/navbar.tpl',
-      1 => 1783725320,
+      1 => 1784126304,
       2 => 'file',
     ),
   ),
@@ -20,7 +20,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   array (
   ),
 ))) {
-function content_6a55583170beb0_98216478 (\Smarty\Template $_smarty_tpl) {
+function content_6a577282927a75_14000875 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Shared';
 ?><nav class="navbar navbar-expand-lg navbar-dark mb-4">
     <div class="container">
@@ -28,7 +28,11 @@ $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templat
            href="<?php if ((true && (true && null !== ($_SESSION['readyLogged'] ?? null))) && $_SESSION['rol'] == 'admin') {?>home<?php } else { ?>catalogo<?php }?>">
            AppServicios
         </a>
-        <div class="collapse navbar-collapse">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                aria-controls="navbarMain" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
             <ul class="navbar-nav me-auto">
 
                 <?php if ((true && (true && null !== ($_SESSION['readyLogged'] ?? null))) && $_SESSION['rol'] == 'admin') {?>

@@ -10,6 +10,7 @@
     <!-- Nueva categoría -->
     <div class="card p-3 mb-4">
         <form action="crearCategoria" method="POST" class="row g-2 align-items-end">
+            <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
             <div class="col-auto flex-grow-1">
                 <label class="form-label mb-1">Nueva categoría</label>
                 <input type="text" class="form-control" name="nombre" placeholder="Ej: Jardinería" required>
@@ -56,6 +57,7 @@
                             <div class="modal-dialog">
                                 <div class="modal-content">
                                     <form action="editCategoria" method="POST">
+                                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
                                         <input type="hidden" name="viejo_nombre" value="{$c->categoria}">
                                         <div class="modal-header">
                                             <h5 class="modal-title">Editar categoría</h5>

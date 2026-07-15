@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-13 23:27:36
+/* Smarty version 5.8.0, created on 2026-07-15 13:43:52
   from 'file:./Templates/Auth/login.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a55584808d9a0_31048489',
+  'unifunc' => 'content_6a57727817fba4_34275145',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '91803bb8a5a8cb424435a28ac085e9ec8582b57d' => 
     array (
       0 => './Templates/Auth/login.tpl',
-      1 => 1783725320,
+      1 => 1784126304,
       2 => 'file',
     ),
   ),
@@ -22,7 +22,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a55584808d9a0_31048489 (\Smarty\Template $_smarty_tpl) {
+function content_6a57727817fba4_34275145 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Auth';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 ?>
@@ -31,6 +31,8 @@ $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl
     <h1><?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('titulo')), ENT_QUOTES, 'UTF-8');?>
 </h1>
     <form method="POST" action="loginVerify" class="login">
+    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
         <div class="mb-3">
             <label for="email" class="form-label">Correo electrónico</label>
             <input type="email" class="form-control" id="email" name="email"

@@ -97,6 +97,7 @@
                         <hr>
                         <h6>Dejá tu reseña</h6>
                         <form action="dejarResena/{$profesional->id}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
                             <div class="mb-3">
                                 <label class="form-label">Puntuación</label>
                                 <select class="form-select" name="puntuacion" required>

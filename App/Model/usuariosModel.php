@@ -59,6 +59,46 @@ class usuariosModel {
         return (bool) $query->fetchColumn();
     }
 
+    // ── RATE LIMITING DE LOGIN ──────────────────────────────────────────────
+    // Máximo 5 intentos fallidos cada 15 minutos, por email.
+    const LOGIN_MAX_INTENTOS  = 5;
+    const LOGIN_VENTANA_MIN   = 15;
+
+    function contarIntentosFallidos($email) {
+        $query = $this->db->prepare('
+            SELECT COUNT(*) FROM intentos_login
+            WHERE email = ? AND intentado_en > (NOW() - INTERVAL ' . self::LOGIN_VENTANA_MIN . ' MINUTE)
+        ');
+        $query->execute([$email]);
+        return (int) $query->fetchColumn();
+    }
+
+    function registrarIntentoFallido($email) {
+        $query = $this->db->prepare('INSERT INTO intentos_login (email) VALUES (?)');
+        $query->execute([$email]);
+    }
+
+    function limpiarIntentosFallidos($email) {
+        $query = $this->db->prepare('DELETE FROM intentos_login WHERE email = ?');
+        $query->execute([$email]);
+    }
+
+    // Minutos que faltan hasta poder reintentar (para el mensaje al usuario)
+    function minutosHastaProximoIntento($email) {
+        $query = $this->db->prepare('
+            SELECT MAX(intentado_en) FROM intentos_login WHERE email = ?
+        ');
+        $query->execute([$email]);
+        $ultimo = $query->fetchColumn();
+        if (!$ultimo) return 0;
+
+        $segundosPasados = time() - strtotime($ultimo);
+        $segundosVentana  = self::LOGIN_VENTANA_MIN * 60;
+        $restante = $segundosVentana - $segundosPasados;
+
+        return $restante > 0 ? (int) ceil($restante / 60) : 0;
+    }
+
     // ── USUARIOS: CREACIÓN Y EDICIÓN ──────────────────────────────────────────
 
     function insertUsuario($nombre, $apellido, $dni, $email, $passwordHash, $rol, $telefono = null) {
@@ -183,7 +223,7 @@ class usuariosModel {
 
     // ── CATÁLOGO Y ESTADÍSTICAS ───────────────────────────────────────────────
 
-    function getServiciosAprobados($categoria = null) {
+    function getServiciosAprobados($categoria = null, $busqueda = null, $limit = 12, $offset = 0) {
         $sql = "SELECT s.id AS servicio_id, s.titulo, s.descripcion, s.categoria, s.precio,
                        u.id AS profesional_id, u.nombre, u.apellido, u.foto_perfil,
                        COALESCE(AVG(r.puntuacion), 0) AS promedio_puntuacion,
@@ -201,12 +241,41 @@ class usuariosModel {
             $sql    .= " AND s.categoria = ?";
             $params[] = $categoria;
         }
+        if (!empty($busqueda)) {
+            $sql .= " AND (s.titulo LIKE ? OR s.descripcion LIKE ? OR u.nombre LIKE ? OR u.apellido LIKE ?)";
+            $like = '%' . $busqueda . '%';
+            array_push($params, $like, $like, $like, $like);
+        }
 
-        $sql .= " GROUP BY s.id ORDER BY s.creado_en DESC";
+        $sql .= " GROUP BY s.id ORDER BY s.creado_en DESC LIMIT " . (int) $limit . " OFFSET " . (int) $offset;
 
         $query = $this->db->prepare($sql);
         $query->execute($params);
         return $query->fetchAll(PDO::FETCH_OBJ);
+    }
+
+    function contarServiciosAprobados($categoria = null, $busqueda = null) {
+        $sql = "SELECT COUNT(DISTINCT s.id)
+                FROM servicios s
+                INNER JOIN usuarios u ON s.prestador_id = u.id
+                WHERE s.estado = 'aprobado'
+                  AND u.activo = 1
+                  AND u.documento_validado = 1";
+
+        $params = [];
+        if (!empty($categoria)) {
+            $sql    .= " AND s.categoria = ?";
+            $params[] = $categoria;
+        }
+        if (!empty($busqueda)) {
+            $sql .= " AND (s.titulo LIKE ? OR s.descripcion LIKE ? OR u.nombre LIKE ? OR u.apellido LIKE ?)";
+            $like = '%' . $busqueda . '%';
+            array_push($params, $like, $like, $like, $like);
+        }
+
+        $query = $this->db->prepare($sql);
+        $query->execute($params);
+        return (int) $query->fetchColumn();
     }
 
     // Devuelve objetos con ->categoria (para selectores en vistas)

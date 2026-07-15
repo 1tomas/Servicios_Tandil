@@ -44,6 +44,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <form action="rechazarServicio/{$s->id}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
                         <div class="modal-header">
                             <h5 class="modal-title">Rechazar «{$s->titulo}»</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>

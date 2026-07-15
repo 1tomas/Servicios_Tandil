@@ -49,6 +49,7 @@
                     </div>
                 {else}
                 <form action="profesional/subirDocumentos" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
 
                     <div class="mb-3">
                         <label class="form-label">Foto del DNI (frente)</label>
@@ -95,6 +96,7 @@
             <div class="card p-4 mb-4">
                 <h5 class="mb-3">Foto y contacto</h5>
                 <form action="profesional/guardarPerfil" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
 
                     <div class="mb-3">
                         <label class="form-label">Foto de perfil</label>
@@ -139,6 +141,7 @@
                 <h5 class="mb-3 text-primary">Mi servicio</h5>
                 <p class="small text-muted">Elegí tu rubro y contale a los clientes qué servicio ofrecés dentro de ese rubro. Un administrador lo revisa antes de publicarlo.</p>
                 <form action="proponer" method="POST">
+                    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
                     <div class="mb-3">
                         <label class="form-label fw-bold">Rubro</label>
                         <select class="form-select" name="categoria" required>

@@ -39,9 +39,17 @@ class loginController {
             return;
         }
 
+        $intentos = $this->usuariosModel->contarIntentosFallidos($email);
+        if ($intentos >= usuariosModel::LOGIN_MAX_INTENTOS) {
+            $minutos = $this->usuariosModel->minutosHastaProximoIntento($email);
+            $this->view->showLogin("Demasiados intentos fallidos. Esperá $minutos minuto(s) e intentá de nuevo.");
+            return;
+        }
+
         $usuario = $this->usuariosModel->getUsuarioByEmail($email);
 
         if ($usuario && password_verify($password, $usuario->password_hash)) {
+            $this->usuariosModel->limpiarIntentosFallidos($email);
             session_regenerate_id(true);
             $_SESSION['readyLogged'] = true;
             $_SESSION['id']          = $usuario->id;
@@ -49,6 +57,7 @@ class loginController {
             $_SESSION['rol']         = $usuario->rol;
             $this->view->redirectByRol($usuario->rol);
         } else {
+            $this->usuariosModel->registrarIntentoFallido($email);
             $this->view->showLogin('Email o contraseña incorrectos.');
         }
     }
@@ -118,5 +127,15 @@ class loginController {
         $this->usuariosModel->insertUsuario($nombre, $apellido, $dni, $email, $hash, $rol, $telefono);
 
         $this->view->redirectLogin();
+    }
+
+    // ── PÁGINAS LEGALES ───────────────────────────────────────────────────────
+
+    function terminos() {
+        $this->view->showEstatica('./Templates/Legal/terminos.tpl');
+    }
+
+    function privacidad() {
+        $this->view->showEstatica('./Templates/Legal/privacidad.tpl');
     }
 }

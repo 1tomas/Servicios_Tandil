@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 07:34:07
+/* Smarty version 5.8.0, created on 2026-07-15 13:42:59
   from 'file:./Templates/Cliente/miPerfil.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a571bcf5ac240_34896041',
+  'unifunc' => 'content_6a577243c5a681_70363214',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '133133a646a64704c164b19b9990641d4acc519e' => 
     array (
       0 => './Templates/Cliente/miPerfil.tpl',
-      1 => 1783725320,
+      1 => 1784126304,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a571bcf5ac240_34896041 (\Smarty\Template $_smarty_tpl) {
+function content_6a577243c5a681_70363214 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Cliente';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
@@ -48,6 +48,8 @@ $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl
 
             <div class="card p-4">
                 <form action="guardarMiPerfil" method="POST">
+    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
 
                     <div class="row mb-3">
                         <div class="col-md-6">

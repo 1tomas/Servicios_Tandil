@@ -3,6 +3,7 @@
 <div class="container">
     <h1>{$titulo}</h1>
     <form method="POST" action="registerVerify" class="register" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
 
         <div class="row">
             <div class="col-md-6 mb-3">
@@ -60,6 +61,14 @@
         </div>
 
 
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="acepta_terminos" required>
+            <label class="form-check-label small" for="acepta_terminos">
+                Acepto los <a href="terminos" target="_blank">Términos y Condiciones</a>
+                y la <a href="privacidad" target="_blank">Política de Privacidad</a>
+            </label>
+        </div>
 
         <button type="submit" class="btn btn-primary">Registrarse</button>
     </form>

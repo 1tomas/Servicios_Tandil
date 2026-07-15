@@ -2,6 +2,7 @@
 // router.php
 
 require_once './App/Config/database.php';
+require_once './Helpers/csrf.helper.php';
 require_once './App/Controller/loginController.php';
 require_once './App/Controller/adminController.php';
 require_once './App/Controller/usuariosController.php';
@@ -10,6 +11,18 @@ require_once './App/Controller/clienteController.php';
 require_once './App/Controller/profesionalController.php';
 
 define('BASE_URL', '//' . $_SERVER['SERVER_NAME'] . ':' . $_SERVER['SERVER_PORT'] . dirname($_SERVER['PHP_SELF']) . '/');
+
+// Protección CSRF: toda request POST tiene que traer un token válido de sesión.
+// Se hace acá, centralizado, para no depender de que cada controller se acuerde.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_valido()) {
+    http_response_code(403);
+    echo 'Solicitud inválida o expirada (token de seguridad ausente). Volvé atrás, recargá el formulario e intentá de nuevo.';
+    exit();
+}
+
+// Se asegura que exista un token en la sesión, disponible en cualquier
+// template como {$smarty.session.csrf_token}
+csrf_token();
 
 $action = !empty($_REQUEST['action']) ? $_REQUEST['action'] : 'catalogo';
 $params = explode('/', $action);
@@ -38,6 +51,12 @@ switch ($params[0]) {
         break;
     case 'registerVerify':
         $loginController->registerVerify();
+        break;
+    case 'terminos':
+        $loginController->terminos();
+        break;
+    case 'privacidad':
+        $loginController->privacidad();
         break;
 
     // ── ADMIN: PANEL PRINCIPAL ────────────────────────────────────────────────
