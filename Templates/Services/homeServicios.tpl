@@ -43,11 +43,11 @@
                                 {/if}
                             </td>
                             <td class="text-center">
-                                <a href="deleteServicio/{$s->id}" 
-                                   class="btn btn-sm btn-outline-danger" 
-                                   onclick="return confirm('¿Estás seguro de que querés dar de baja este servicio de forma permanente?')">
-                                   🗑️ Eliminar
-                                </a>
+                                <form action="deleteServicio/{$s->id}" method="POST" class="d-inline"
+                                      onsubmit="return confirm('¿Estás seguro de que querés dar de baja este servicio de forma permanente?')">
+                                    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">🗑️ Eliminar</button>
+                                </form>
                             </td>
                         </tr>
                         {/foreach}

@@ -35,16 +35,21 @@
             <div class="card p-4 mb-4">
                 <h5>Foto del DNI (frente)</h5>
                 {if $usuario->ruta_foto_dni_frente}
-                    <img src="Public/uploads/docs/{$usuario->ruta_foto_dni_frente}"
+                    <img src="{$smarty.const.BASE_URL}Public/uploads/docs/{$usuario->ruta_foto_dni_frente}"
                          alt="Foto del DNI" class="img-fluid rounded mb-3">
                     {if isset($smarty.session.readyLogged) && !$usuario->documento_validado}
                         <div class="btn-group w-100">
-                            <a href="validarDocumento/{$usuario->id}"
-                               class="btn btn-success"
-                               onclick="return confirm('¿Validar el documento?')">✓ Validar</a>
-                            <a href="rechazarDocumento/{$usuario->id}"
-                               class="btn btn-danger"
-                               onclick="return confirm('¿Rechazar el documento?')">✕ Rechazar</a>
+                            <form action="validarDocumento/{$usuario->id}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('¿Validar el documento?')">
+                                <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                <button type="submit" class="btn btn-success">✓ Validar</button>
+                            </form>
+                            <form action="rechazarDocumento/{$usuario->id}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('¿Rechazar el documento?')">
+                                <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                <input type="hidden" name="motivo" value="Rechazado por el administrador.">
+                                <button type="submit" class="btn btn-danger">✕ Rechazar</button>
+                            </form>
                         </div>
                     {/if}
                 {else}

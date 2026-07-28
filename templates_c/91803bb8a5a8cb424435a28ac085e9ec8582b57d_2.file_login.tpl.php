@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 13:43:52
+/* Smarty version 5.8.0, created on 2026-07-23 21:46:03
   from 'file:./Templates/Auth/login.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a57727817fba4_34275145',
+  'unifunc' => 'content_6a626f7b98c621_55653383',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -22,7 +22,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a57727817fba4_34275145 (\Smarty\Template $_smarty_tpl) {
+function content_6a626f7b98c621_55653383 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Auth';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 ?>

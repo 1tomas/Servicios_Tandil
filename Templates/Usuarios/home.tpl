@@ -58,16 +58,18 @@
                                 <a href="getUsuario/{$u->id}" class="btn btn-sm btn-outline-info">Ver</a>
                                 {if isset($smarty.session.readyLogged)}
                                     <a href="editUsuario/{$u->id}" class="btn btn-sm btn-warning">Editar</a>
-                                    <a href="toggleUsuario/{$u->id}"
-                                       class="btn btn-sm {if $u->activo}btn-outline-secondary{else}btn-outline-success{/if}"
-                                       onclick="return confirm('{if $u->activo}¿Desactivar{else}¿Activar{/if} a {$u->nombre}?')">
-                                       {if $u->activo}Desactivar{else}Activar{/if}
-                                    </a>
-                                    <a href="deleteUsuario/{$u->id}"
-                                       class="btn btn-sm btn-danger"
-                                       onclick="return confirm('¿Eliminar permanentemente a {$u->nombre} {$u->apellido}?')">
-                                       Borrar
-                                    </a>
+                                    <form action="toggleUsuario/{$u->id}" method="POST" class="d-inline"
+                                          onsubmit="return confirm('{if $u->activo}¿Desactivar{else}¿Activar{/if} a {$u->nombre}?')">
+                                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                        <button type="submit" class="btn btn-sm {if $u->activo}btn-outline-secondary{else}btn-outline-success{/if}">
+                                            {if $u->activo}Desactivar{else}Activar{/if}
+                                        </button>
+                                    </form>
+                                    <form action="deleteUsuario/{$u->id}" method="POST" class="d-inline"
+                                          onsubmit="return confirm('¿Eliminar permanentemente a {$u->nombre} {$u->apellido}?')">
+                                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                        <button type="submit" class="btn btn-sm btn-danger">Borrar</button>
+                                    </form>
                                 {/if}
                             </div>
                         </td>

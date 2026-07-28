@@ -2,6 +2,11 @@
 
 <div class="container">
     <h1>{$titulo}</h1>
+
+    {if $error}
+        <div class="alert alert-danger mt-3">{$error}</div>
+    {/if}
+
     <form method="POST" action="registerVerify" class="register" enctype="multipart/form-data">
     <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
 
@@ -74,9 +79,6 @@
     </form>
 
     <a href="login" class="d-block mt-3">¿Ya estás registrado?</a>
-    {if $error != ""}
-        <h3 class="alert alert-danger mt-3">{$error}</h3>
-    {/if}
 </div>
 
 {include file="Templates/Shared/footer.tpl"}

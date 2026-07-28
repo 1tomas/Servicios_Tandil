@@ -68,11 +68,11 @@
 
     <div class="card p-3">
         <div class="btn-group">
-            <a href="validarDocumento/{$profesional->id}"
-               class="btn btn-success"
-               onclick="return confirm('¿Aprobar el documento de {$profesional->nombre}? Su perfil pasará a estar visible en el catálogo.')">
-               ✓ Aprobar documento
-            </a>
+            <form action="validarDocumento/{$profesional->id}" method="POST" class="d-inline"
+                  onsubmit="return confirm('¿Aprobar el documento de {$profesional->nombre}? Su perfil pasará a estar visible en el catálogo.')">
+                <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                <button type="submit" class="btn btn-success">✓ Aprobar documento</button>
+            </form>
             <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalRechazo">
                ✕ Rechazar
             </button>

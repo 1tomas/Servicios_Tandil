@@ -72,16 +72,17 @@
                                        class="btn btn-sm btn-outline-info">
                                        🔍 Ver docs
                                     </a>
-                                    <a href="validarDocumento/{$u->id}"
-                                       class="btn btn-sm btn-success"
-                                       onclick="return confirm('¿Validar el documento de {$u->nombre}?')">
-                                       ✓ Validar
-                                    </a>
-                                    <a href="rechazarDocumento/{$u->id}"
-                                       class="btn btn-sm btn-danger"
-                                       onclick="return confirm('¿Rechazar el documento de {$u->nombre}?')">
-                                       ✕ Rechazar
-                                    </a>
+                                    <form action="validarDocumento/{$u->id}" method="POST" class="d-inline"
+                                          onsubmit="return confirm('¿Validar el documento de {$u->nombre}?')">
+                                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                        <button type="submit" class="btn btn-sm btn-success">✓ Validar</button>
+                                    </form>
+                                    <form action="rechazarDocumento/{$u->id}" method="POST" class="d-inline"
+                                          onsubmit="return confirm('¿Rechazar el documento de {$u->nombre}?')">
+                                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                        <input type="hidden" name="motivo" value="Rechazado por el administrador.">
+                                        <button type="submit" class="btn btn-sm btn-danger">✕ Rechazar</button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>

@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 13:44:02
+/* Smarty version 5.8.0, created on 2026-07-28 09:45:11
   from 'file:./Templates/Profesional/panel.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a5772825dbcf0_52566312',
+  'unifunc' => 'content_6a685e0790cca1_13416444',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a5772825dbcf0_52566312 (\Smarty\Template $_smarty_tpl) {
+function content_6a685e0790cca1_13416444 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Profesional';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);

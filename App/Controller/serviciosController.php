@@ -106,7 +106,20 @@ class serviciosController {
         if (session_status() === PHP_SESSION_NONE) session_start();
         $this->authHelper->checkAdmin();
 
+        $servicio = $this->serviciosModel->getServicio($id);
         $this->serviciosModel->aprobarServicio($id);
+
+        // Notificar al prestador
+        if ($servicio) {
+            $prestador = $this->usuariosModel->getUsuario($servicio->prestador_id);
+            require_once './Helpers/mailer.helper.php';
+            enviarEmail(
+                $prestador->email,
+                $prestador->nombre . ' ' . $prestador->apellido,
+                '✅ Tu servicio fue aprobado — AppServicios',
+                mailServicioAprobado($prestador->nombre, $servicio->titulo)
+            );
+        }
 
         header("Location: " . BASE_URL . "serviciosPendientes");
         exit();
@@ -116,8 +129,21 @@ class serviciosController {
         if (session_status() === PHP_SESSION_NONE) session_start();
         $this->authHelper->checkAdmin();
 
-        $motivo = trim($_REQUEST['motivo_rechazo'] ?? 'No cumple con las pautas de la plataforma.');
+        $motivo   = trim($_REQUEST['motivo_rechazo'] ?? 'No cumple con las pautas de la plataforma.');
+        $servicio = $this->serviciosModel->getServicio($id);
         $this->serviciosModel->rechazarServicio($id, $motivo);
+
+        // Notificar al prestador
+        if ($servicio) {
+            $prestador = $this->usuariosModel->getUsuario($servicio->prestador_id);
+            require_once './Helpers/mailer.helper.php';
+            enviarEmail(
+                $prestador->email,
+                $prestador->nombre . ' ' . $prestador->apellido,
+                '❌ Tu servicio necesita ajustes — AppServicios',
+                mailServicioRechazado($prestador->nombre, $servicio->titulo, $motivo)
+            );
+        }
 
         header("Location: " . BASE_URL . "serviciosPendientes");
         exit();

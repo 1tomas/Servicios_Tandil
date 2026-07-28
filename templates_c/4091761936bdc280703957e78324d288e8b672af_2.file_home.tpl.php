@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-13 23:27:41
+/* Smarty version 5.8.0, created on 2026-07-15 16:01:56
   from 'file:./Templates/Servicios/home.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a55584d7916f6_61689053',
+  'unifunc' => 'content_6a5792d4877e96_10115115',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '4091761936bdc280703957e78324d288e8b672af' => 
     array (
       0 => './Templates/Servicios/home.tpl',
-      1 => 1783725320,
+      1 => 1784127128,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a55584d7916f6_61689053 (\Smarty\Template $_smarty_tpl) {
+function content_6a5792d4877e96_10115115 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Servicios';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
@@ -84,12 +84,13 @@ $foreach0DoElse = false;
                                 <?php }?>
                             </td>
                             <td class="text-center">
-                                <a href="deleteServicio/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->id), ENT_QUOTES, 'UTF-8');?>
-" 
-                                   class="btn btn-sm btn-outline-danger" 
-                                   onclick="return confirm('¿Estás seguro de que querés dar de baja este servicio de forma permanente?')">
-                                   🗑️ Eliminar
-                                </a>
+                                <form action="deleteServicio/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->id), ENT_QUOTES, 'UTF-8');?>
+" method="POST" class="d-inline"
+                                      onsubmit="return confirm('¿Estás seguro de que querés dar de baja este servicio de forma permanente?')">
+                                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">🗑️ Eliminar</button>
+                                </form>
                             </td>
                         </tr>
                         <?php

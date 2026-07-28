@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 13:43:10
+/* Smarty version 5.8.0, created on 2026-07-28 09:46:04
   from 'file:./Templates/Admin/validacion.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a57724e0c9056_19780101',
+  'unifunc' => 'content_6a685e3c2130b5_77017606',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '9334d368e862638a1be1047ea7b712441c355939' => 
     array (
       0 => './Templates/Admin/validacion.tpl',
-      1 => 1784126304,
+      1 => 1784127128,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a57724e0c9056_19780101 (\Smarty\Template $_smarty_tpl) {
+function content_6a685e3c2130b5_77017606 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Admin';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
@@ -109,13 +109,14 @@ Public/uploads/docs/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue
 
     <div class="card p-3">
         <div class="btn-group">
-            <a href="validarDocumento/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('profesional')->id), ENT_QUOTES, 'UTF-8');?>
-"
-               class="btn btn-success"
-               onclick="return confirm('¿Aprobar el documento de <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('profesional')->nombre), ENT_QUOTES, 'UTF-8');?>
+            <form action="validarDocumento/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('profesional')->id), ENT_QUOTES, 'UTF-8');?>
+" method="POST" class="d-inline"
+                  onsubmit="return confirm('¿Aprobar el documento de <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('profesional')->nombre), ENT_QUOTES, 'UTF-8');?>
 ? Su perfil pasará a estar visible en el catálogo.')">
-               ✓ Aprobar documento
-            </a>
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
+                <button type="submit" class="btn btn-success">✓ Aprobar documento</button>
+            </form>
             <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalRechazo">
                ✕ Rechazar
             </button>

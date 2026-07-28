@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-13 23:27:45
+/* Smarty version 5.8.0, created on 2026-07-15 16:01:59
   from 'file:./Templates/Usuarios/home.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a555851ea35b1_05820745',
+  'unifunc' => 'content_6a5792d7b8b9d1_23771962',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     '70c0a8cb0ae452fbdb458688bd07647f2fe8e925' => 
     array (
       0 => './Templates/Usuarios/home.tpl',
-      1 => 1783725320,
+      1 => 1784127128,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a555851ea35b1_05820745 (\Smarty\Template $_smarty_tpl) {
+function content_6a5792d7b8b9d1_23771962 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Usuarios';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
@@ -101,21 +101,25 @@ $foreach0DoElse = false;
                                 <?php if ((true && (true && null !== ($_SESSION['readyLogged'] ?? null)))) {?>
                                     <a href="editUsuario/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->id), ENT_QUOTES, 'UTF-8');?>
 " class="btn btn-sm btn-warning">Editar</a>
-                                    <a href="toggleUsuario/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->id), ENT_QUOTES, 'UTF-8');?>
-"
-                                       class="btn btn-sm <?php if ($_smarty_tpl->getValue('u')->activo) {?>btn-outline-secondary<?php } else { ?>btn-outline-success<?php }?>"
-                                       onclick="return confirm('<?php if ($_smarty_tpl->getValue('u')->activo) {?>¿Desactivar<?php } else { ?>¿Activar<?php }?> a <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->nombre), ENT_QUOTES, 'UTF-8');?>
+                                    <form action="toggleUsuario/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->id), ENT_QUOTES, 'UTF-8');?>
+" method="POST" class="d-inline"
+                                          onsubmit="return confirm('<?php if ($_smarty_tpl->getValue('u')->activo) {?>¿Desactivar<?php } else { ?>¿Activar<?php }?> a <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->nombre), ENT_QUOTES, 'UTF-8');?>
 ?')">
-                                       <?php if ($_smarty_tpl->getValue('u')->activo) {?>Desactivar<?php } else { ?>Activar<?php }?>
-                                    </a>
-                                    <a href="deleteUsuario/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->id), ENT_QUOTES, 'UTF-8');?>
-"
-                                       class="btn btn-sm btn-danger"
-                                       onclick="return confirm('¿Eliminar permanentemente a <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->nombre), ENT_QUOTES, 'UTF-8');?>
+                                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
+                                        <button type="submit" class="btn btn-sm <?php if ($_smarty_tpl->getValue('u')->activo) {?>btn-outline-secondary<?php } else { ?>btn-outline-success<?php }?>">
+                                            <?php if ($_smarty_tpl->getValue('u')->activo) {?>Desactivar<?php } else { ?>Activar<?php }?>
+                                        </button>
+                                    </form>
+                                    <form action="deleteUsuario/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->id), ENT_QUOTES, 'UTF-8');?>
+" method="POST" class="d-inline"
+                                          onsubmit="return confirm('¿Eliminar permanentemente a <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->nombre), ENT_QUOTES, 'UTF-8');?>
  <?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('u')->apellido), ENT_QUOTES, 'UTF-8');?>
 ?')">
-                                       Borrar
-                                    </a>
+                                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
+                                        <button type="submit" class="btn btn-sm btn-danger">Borrar</button>
+                                    </form>
                                 <?php }?>
                             </div>
                         </td>

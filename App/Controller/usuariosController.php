@@ -98,7 +98,18 @@ class usuariosController {
         if (session_status() === PHP_SESSION_NONE) session_start();
         $this->authHelper->checkAdmin();
 
+        $usuario = $this->model->getUsuario($id);
         $this->model->validarDocumento($id);
+
+        // Notificar al profesional por email
+        require_once './Helpers/mailer.helper.php';
+        enviarEmail(
+            $usuario->email,
+            $usuario->nombre . ' ' . $usuario->apellido,
+            '✅ Tu identidad fue verificada en AppServicios',
+            mailDocumentoAprobado($usuario->nombre)
+        );
+
         $this->view->redirectHome();
     }
 
@@ -106,8 +117,19 @@ class usuariosController {
         if (session_status() === PHP_SESSION_NONE) session_start();
         $this->authHelper->checkAdmin();
 
-        $motivo = trim($_REQUEST['motivo'] ?? 'No especificado');
+        $motivo  = trim($_REQUEST['motivo'] ?? 'No especificado');
+        $usuario = $this->model->getUsuario($id);
         $this->model->rechazarDocumento($id, $motivo);
+
+        // Notificar al profesional por email
+        require_once './Helpers/mailer.helper.php';
+        enviarEmail(
+            $usuario->email,
+            $usuario->nombre . ' ' . $usuario->apellido,
+            '❌ Tu documentación necesita correcciones — AppServicios',
+            mailDocumentoRechazado($usuario->nombre, $motivo)
+        );
+
         $this->view->redirectHome();
     }
 }

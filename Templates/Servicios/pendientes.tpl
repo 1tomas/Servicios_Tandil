@@ -26,11 +26,11 @@
                     <small class="text-muted">Propuesto el {$s->creado_en|date_format:'%d/%m/%Y'}</small>
                 </div>
                 <div class="d-flex flex-column gap-2" style="min-width:160px;">
-                    <a href="aprobarServicio/{$s->id}"
-                       class="btn btn-success btn-sm"
-                       onclick="return confirm('¿Aprobar el servicio «{$s->titulo}»? Se publicará en el catálogo.')">
-                       ✓ Aprobar
-                    </a>
+                    <form action="aprobarServicio/{$s->id}" method="POST"
+                          onsubmit="return confirm('¿Aprobar el servicio «{$s->titulo}»? Se publicará en el catálogo.')">
+                        <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                        <button type="submit" class="btn btn-success btn-sm w-100">✓ Aprobar</button>
+                    </form>
                     <button type="button" class="btn btn-danger btn-sm"
                             data-bs-toggle="modal" data-bs-target="#modalRechazo{$s->id}">
                        ✕ Rechazar

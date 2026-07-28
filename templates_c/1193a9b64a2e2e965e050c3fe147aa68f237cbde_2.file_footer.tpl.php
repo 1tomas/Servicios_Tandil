@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 13:44:02
+/* Smarty version 5.8.0, created on 2026-07-15 16:49:09
   from 'file:Templates/Shared/footer.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a5772829f62b3_18864926',
+  'unifunc' => 'content_6a579de59817d5_88940329',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -20,7 +20,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   array (
   ),
 ))) {
-function content_6a5772829f62b3_18864926 (\Smarty\Template $_smarty_tpl) {
+function content_6a579de59817d5_88940329 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Shared';
 ?>
 <footer class="text-center text-muted small py-4 mt-5 border-top">

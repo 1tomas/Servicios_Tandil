@@ -1,11 +1,11 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 13:44:02
+/* Smarty version 5.8.0, created on 2026-07-15 16:49:09
   from 'file:Templates/Shared/navbar.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a577282927a75_14000875',
+  'unifunc' => 'content_6a579de58adcb4_63915720',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
@@ -20,7 +20,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   array (
   ),
 ))) {
-function content_6a577282927a75_14000875 (\Smarty\Template $_smarty_tpl) {
+function content_6a579de58adcb4_63915720 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Shared';
 ?><nav class="navbar navbar-expand-lg navbar-dark mb-4">
     <div class="container">

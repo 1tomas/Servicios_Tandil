@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-13 23:28:47
+/* Smarty version 5.8.0, created on 2026-07-15 16:01:51
   from 'file:./Templates/Servicios/pendientes.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a55588fa59a33_71768473',
+  'unifunc' => 'content_6a5792cff39640_77319824',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'b68a1e5812f88af62833c6c4c4766ca426d2c05d' => 
     array (
       0 => './Templates/Servicios/pendientes.tpl',
-      1 => 1783725320,
+      1 => 1784127128,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a55588fa59a33_71768473 (\Smarty\Template $_smarty_tpl) {
+function content_6a5792cff39640_77319824 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Servicios';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
@@ -68,13 +68,14 @@ $foreach0DoElse = false;
 </small>
                 </div>
                 <div class="d-flex flex-column gap-2" style="min-width:160px;">
-                    <a href="aprobarServicio/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->id), ENT_QUOTES, 'UTF-8');?>
-"
-                       class="btn btn-success btn-sm"
-                       onclick="return confirm('¿Aprobar el servicio «<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->titulo), ENT_QUOTES, 'UTF-8');?>
+                    <form action="aprobarServicio/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->id), ENT_QUOTES, 'UTF-8');?>
+" method="POST"
+                          onsubmit="return confirm('¿Aprobar el servicio «<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->titulo), ENT_QUOTES, 'UTF-8');?>
 »? Se publicará en el catálogo.')">
-                       ✓ Aprobar
-                    </a>
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
+                        <button type="submit" class="btn btn-success btn-sm w-100">✓ Aprobar</button>
+                    </form>
                     <button type="button" class="btn btn-danger btn-sm"
                             data-bs-toggle="modal" data-bs-target="#modalRechazo<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->id), ENT_QUOTES, 'UTF-8');?>
 ">
@@ -91,6 +92,8 @@ $foreach0DoElse = false;
                 <div class="modal-content">
                     <form action="rechazarServicio/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->id), ENT_QUOTES, 'UTF-8');?>
 " method="POST">
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
                         <div class="modal-header">
                             <h5 class="modal-title">Rechazar «<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('s')->titulo), ENT_QUOTES, 'UTF-8');?>
 »</h5>

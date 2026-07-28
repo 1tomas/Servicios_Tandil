@@ -44,11 +44,11 @@
                                         data-bs-target="#modalEditar{$c->categoria|escape:'url'}">
                                     ✏️ Editar
                                 </button>
-                                <a href="deleteCategoria/{$c->categoria|escape:'url'}"
-                                   class="btn btn-sm btn-outline-danger"
-                                   onclick="return confirm('¿Eliminar «{$c->categoria}»? Los servicios con ese rubro quedarán sin categoría activa.')">
-                                   🗑️ Eliminar
-                                </a>
+                                <form action="deleteCategoria/{$c->categoria|escape:'url'}" method="POST" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar «{$c->categoria}»? Los servicios con ese rubro quedarán sin categoría activa.')">
+                                    <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">🗑️ Eliminar</button>
+                                </form>
                             </td>
                         </tr>
 
@@ -110,10 +110,10 @@
                     <tr>
                         <td class="text-muted"><em>{$rubro}</em></td>
                         <td class="text-center">
-                            <a href="restaurarCategoria/{$rubro|escape:'url'}"
-                               class="btn btn-sm btn-success">
-                               ↩ Restaurar
-                            </a>
+                            <form action="restaurarCategoria/{$rubro|escape:'url'}" method="POST">
+                                <input type="hidden" name="csrf_token" value="{$smarty.session.csrf_token}">
+                                <button type="submit" class="btn btn-sm btn-success">↩ Restaurar</button>
+                            </form>
                         </td>
                     </tr>
                     {/foreach}

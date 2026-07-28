@@ -1,18 +1,18 @@
 <?php
-/* Smarty version 5.8.0, created on 2026-07-15 07:43:08
+/* Smarty version 5.8.0, created on 2026-07-15 16:02:35
   from 'file:./Templates/Cliente/perfilProfesional.tpl' */
 
 /* @var \Smarty\Template $_smarty_tpl */
 if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
   'version' => '5.8.0',
-  'unifunc' => 'content_6a571dec5c79e7_57637426',
+  'unifunc' => 'content_6a5792fb59fb66_59824066',
   'has_nocache_code' => false,
   'file_dependency' => 
   array (
     'a4f212ab6e17928713a8bfe686842b142d2e1093' => 
     array (
       0 => './Templates/Cliente/perfilProfesional.tpl',
-      1 => 1784103232,
+      1 => 1784126304,
       2 => 'file',
     ),
   ),
@@ -23,7 +23,7 @@ if ($_smarty_tpl->getCompiled()->isFresh($_smarty_tpl, array (
     'file:Templates/Shared/footer.tpl' => 1,
   ),
 ))) {
-function content_6a571dec5c79e7_57637426 (\Smarty\Template $_smarty_tpl) {
+function content_6a5792fb59fb66_59824066 (\Smarty\Template $_smarty_tpl) {
 $_smarty_current_dir = 'C:\\xampp\\htdocs\\app_servicios\\app_servicios\\Templates\\Cliente';
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/header.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
 $_smarty_tpl->renderSubTemplate("file:Templates/Shared/navbar.tpl", $_smarty_tpl->cache_id, $_smarty_tpl->compile_id, 0, $_smarty_tpl->cache_lifetime, array(), (int) 0, $_smarty_current_dir);
@@ -163,6 +163,8 @@ $_smarty_tpl->getSmarty()->getRuntime('Foreach')->restore($_smarty_tpl, 1);?>
                         <h6>Dejá tu reseña</h6>
                         <form action="dejarResena/<?php echo htmlspecialchars((string) ($_smarty_tpl->getValue('profesional')->id), ENT_QUOTES, 'UTF-8');?>
 " method="POST">
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string) ($_SESSION['csrf_token']), ENT_QUOTES, 'UTF-8');?>
+">
                             <div class="mb-3">
                                 <label class="form-label">Puntuación</label>
                                 <select class="form-select" name="puntuacion" required>

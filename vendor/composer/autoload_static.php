@@ -17,6 +17,10 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
             'Symfony\\Polyfill\\Mbstring\\' => 26,
             'Smarty\\' => 7,
         ),
+        'P' =>
+        array (
+            'PHPMailer\\PHPMailer\\' => 20,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
@@ -27,6 +31,10 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         'Smarty\\' =>
         array (
             0 => __DIR__ . '/..' . '/smarty/smarty/src',
+        ),
+        'PHPMailer\\PHPMailer\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
         ),
     );
 
